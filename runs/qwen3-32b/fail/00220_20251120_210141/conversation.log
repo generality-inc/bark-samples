@@ -1,0 +1,182 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi, this is Leslie Davis. I’m checking on the status of my replacement debit card—it was reissued about 11 days ago and I haven’t received it yet.
+
+🤖 ASSISTANT: How may I assist you today, Leslie Davis? To check the status of your replacement debit card, I'll need to verify your identity. Could you please provide your registered email address or user ID so I can send you a one-time passcode (OTP)?
+
+👤 USER: Sure—please send the OTP to my email: leslie_davis_54.@outlook.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "leslie_davis_54.@outlook.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Leslie Davis
+      Email: leslie_davis_54.@outlook.com
+      User ID: 5061703102
+      Date of Birth: 1973-05-10
+      SSN (masked): XXX-XX-9344
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 5061703102
+        Status: active
+        Cards: 2 card(s)
+          Card #1:
+            ID: 114278
+            Number: ************2648
+            Type: debit
+            Status: closed
+            Expiry: 10/2029
+          Card #2:
+            ID: 114279
+            Number: ************2648
+            Type: debit
+            Status: pending_activation
+            Expiry: 04/2030
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 5061703102}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: Leslie Davis, I've sent a one-time passcode (OTP) to **leslie_davis_54.@outlook.com**. Please enter the 6-digit code to verify your identity and proceed with checking your replacement card status.
+
+👤 USER: 306232
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 5061703102, "code": "306232"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id": 114279}
+    Success: True
+    Result:
+      Card details:
+        Card ID: 114279
+        Account Number: 5061703102
+        Card Type: debit
+        Status: pending_activation
+        Card Number: ************2648
+        CVV: 564
+        Expiry Month: 4
+        Expiry Year: 2030
+        Expiry Date: 2030-04-01
+        Cardholder Name: LESLIE DAVIS
+        Issued Date: 2025-10-30
+        Reissue Group ID: 4b931224-418c-4166-b869-d106216065a9
+        Version: 2
+        Previous Card ID: 114278
+        Closed At: -
+      
+      Card lifecycle events (3 total):
+        Event #1:
+          event_id: 314704
+          event_type: SHIPPED
+          event_time: 2025-11-03T16:12:49
+          actor: system
+          metadata:
+            address_id: 266988
+            quoted_delivery_date: 2025-11-13
+        Event #2:
+          event_id: 314703
+          event_type: ISSUED
+          event_time: 2025-10-30T11:15:10
+          actor: system
+          metadata:
+        Event #3:
+          event_id: 314702
+          event_type: REISSUED_FROM
+          event_time: 2025-10-30T09:28:10
+          actor: system
+          metadata:
+            old_card_id: 114278
+            reason: damaged
+
+🤖 ASSISTANT: The status of your replacement debit card (ending in **2648**) is **pending activation**, which means it has been shipped but not yet activated by you. Here are the key details:
+
+---
+
+### 📦 **Shipping & Timeline**
+- **Issued**: October 30, 2025 (reissued due to "damaged" previous card)  
+- **Shipped**: November 3, 2025  
+- **Estimated Delivery**: November 13, 2025  
+
+---
+
+### ✅ **Next Steps**
+1. **Wait for Delivery**: Your card is in transit and should arrive by **November 13**.  
+2. **Activate the Card**: Once received, you’ll need to activate it manually (instructions are included in the shipment).  
+
+---
+
+Would you like me to:  
+- Provide a tracking link for your card shipment?  
+- Send a reminder about activation steps?  
+- Assist with anything else?  
+
+Let me know! 😊
+
+👤 USER: Thanks for the update. Yes, please send me the tracking link. Also, could you confirm the shipping address the card was sent to?
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_user_addresses:
+    Args: {}
+    Success: True
+    Result:
+      Residential (Address ID: 266988): 9982 Willow Road, Unit D, Minneapolis, MN 55485
+      Mailing (Address ID: 266988): 9982 Willow Road, Unit D, Minneapolis, MN 55485
+
+🤖 ASSISTANT: Here’s the information you requested, Leslie Davis:
+
+---
+
+### 📍 **Shipping Address Confirmation**  
+Your replacement card was shipped to:  
+**9982 Willow Road, Unit D**  
+**Minneapolis, MN 55485**  
+
+(This is both your residential and mailing address on file.)
+
+---
+
+### 📦 **Tracking Link**  
+Unfortunately, I cannot generate a direct tracking link at this time. However, you can check your email for a shipment confirmation from **Bark Financial** (sent around the time your card was shipped on **November 3, 2025**). That email may include a tracking number or carrier details. If you need further assistance, let me know!  
+
+---
+
+Would you like me to send a reminder about activation steps for when your card arrives? 😊
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thanks for confirming everything. I’ll watch for it by Nov 13. No reminder needed. Appreciate the help!

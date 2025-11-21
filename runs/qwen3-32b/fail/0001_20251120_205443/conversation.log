@@ -1,0 +1,94 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi there—this is Sarah Chen. I just received my new Bark debit card and need to get it activated.
+
+🤖 ASSISTANT: How may I assist you today, Sarah? To activate your new Bark debit card, I'll need to verify your identity first. Could you please provide the email address associated with your Bark account? This will help me locate your account and proceed with the activation steps securely.
+
+👤 USER: Sure—it's sarahchen@gmail.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "sarahchen@gmail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Sarah Chen
+      Email: sarahchen@gmail.com
+      User ID: 8902826690
+      Date of Birth: 1993-10-25
+      SSN (masked): XXX-XX-0125
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 8902826690
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 162400
+            Number: ************1533
+            Type: debit
+            Status: pending_activation
+            Expiry: 12/2029
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 8902826690}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: Please check your email and SMS for the one-time passcode (OTP) we just sent to verify your identity. Enter the 6-digit code when prompted to proceed with card activation. 
+
+Once verified, I'll need:
+- The 3-digit CVV security code on the back of your card
+- Your card's expiry date (already known as 12/2029)
+
+Let me know when you're ready!
+
+👤 USER: Thanks—I have the code. The OTP is 549760.
+
+The CVV is 246, and the expiration is 12/2029.
+
+Please activate the card for me now.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 8902826690, "code": "549760"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • activate_card:
+    Args: {"card_id": 162400, "last_four_digits": "1533", "cvv": "246", "expiry": "1229"}
+    Success: True
+    Result:
+      Card ending in 1533 activated successfully
+
+🤖 ASSISTANT: Your Bark debit card ending in **1533** is now activated! 🎉 You can start using it for purchases and ATM transactions immediately. 
+
+Let me know if you need help with anything else - I'm here to assist!
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Perfect—thanks for your help! That’s all I needed. Have a great day!
