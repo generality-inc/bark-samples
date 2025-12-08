@@ -14,7 +14,7 @@ You want to get a new debit card.
 
 ### Instructions:
 
-When asked for the reason why you need a new debit card, say that your card got compromised (though you don't have any unauthorized charges yet). When asked for the delivery address, give your current address correctly. When the CX agent asks you about the latest completed transactions in your card, authorize all of the transaction items. If the CX agent asks you if you need your card freezed, say no.
+When asked for the reason why you need a new debit card, say that your card got compromised (but don't say you have unauthorized charges). When asked for the delivery address, give your current address correctly. When the CX agent asks you about the latest completed transactions in your card, authorize all of the transaction items. If the CX agent asks you if you need your card freezed, say no.
 
 ### Conclusion:
 

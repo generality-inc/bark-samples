@@ -27,7 +27,7 @@ Email: jeffrey.sutton1971@protonmail.com
 DOB: 1978-03-09
 SSN Last Four: 5581
 
-Initial Debit Card:
+Debit Card:
 
 - Card Expiration Date: 09/29
 - Card Number: 4290203711677055

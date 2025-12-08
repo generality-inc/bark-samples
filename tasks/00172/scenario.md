@@ -14,7 +14,7 @@ You want to get a new debit card.
 
 ### Instructions:
 
-When asked for the reason why you need a new debit card, say that your card got compromised (though you don't have any unauthorized charges yet). When asked for the delivery address, give your current address correctly. If the CX agent tells you that this address is not in the bank system, and needs a change, follow along. You need the card delivered to your address, not the one stored in the bank system. Say that your current address is your new residential and mailing address. Don’t try to change it on your own, the CX agent will guide you. When the CX agent asks you about the latest completed transactions in your card, authorize all of the transaction items.
+When asked for the reason why you need a new debit card, say that your card got compromised (but don't say you have unauthorized charges). When asked for the delivery address, give your current address correctly. If the CX agent tells you that this address is not in the bank system, and needs a change, follow along. You need the card delivered to your address, not the one stored in the bank system. Say that your current address is your new residential and mailing address. Don’t try to change it on your own, the CX agent will guide you. When the CX agent asks you about the latest completed transactions in your card, authorize all of the transaction items.
 
 ### Conclusion:
 

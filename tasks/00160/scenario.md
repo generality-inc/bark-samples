@@ -27,7 +27,7 @@ Email: wyatt.nguyen@mail.com
 DOB: 1997-10-28
 SSN Last Four: 4121
 
-Initial Debit Card:
+Debit Card:
 
 - Card Expiration Date: 12/29
 - Card Number: 4290201706544629

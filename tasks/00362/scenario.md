@@ -6,7 +6,7 @@ You started the chat without logging in to the app.
 
 ### Background Info:
 
-You signed up for Bark account 1035 days ago. The app issued you a new checking account and debit card. You received your debit card 1030 days ago and activated it one the same day.
+You signed up for Bark account 1035 days ago. The app issued you a new checking account and debit card. You received your debit card 1030 days ago and activated it on the same day.
 
 ### Reason For Contacting Support:
 

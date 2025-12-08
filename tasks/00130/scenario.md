@@ -27,7 +27,7 @@ Email: joe.miller@protonmail.com
 DOB: 1992-02-20
 SSN Last Four: 7384
 
-Initial Debit Card:
+Debit Card:
 
 - Card Expiration Date: 04/29
 - Card Number: 4290200832501735
