@@ -17,6 +17,18 @@ Individual tests:
   Pass rate: 98.3%
 
 ------------------------------------------------------------
+BREAKDOWN BY CATEGORY:
+------------------------------------------------------------
+  tool_call:
+    Total: 231, Passed: 225, Failed: 6, Rate: 97.4%
+  read_document:
+    Total: 98, Passed: 97, Failed: 1, Rate: 99.0%
+  tool_order:
+    Total: 82, Passed: 80, Failed: 2, Rate: 97.6%
+  db_diff:
+    Total: 112, Passed: 112, Failed: 0, Rate: 100.0%
+
+------------------------------------------------------------
 FAILED TASKS:
 ------------------------------------------------------------
   runs/deepseek-v3.2/fail/0004_20251203_184153/tests.log: 10/11 passed, 1 failed

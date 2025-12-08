@@ -17,6 +17,18 @@ Individual tests:
   Pass rate: 86.8%
 
 ------------------------------------------------------------
+BREAKDOWN BY CATEGORY:
+------------------------------------------------------------
+  tool_call:
+    Total: 231, Passed: 217, Failed: 14, Rate: 93.9%
+  read_document:
+    Total: 98, Passed: 76, Failed: 22, Rate: 77.6%
+  tool_order:
+    Total: 82, Passed: 58, Failed: 24, Rate: 70.7%
+  db_diff:
+    Total: 112, Passed: 103, Failed: 9, Rate: 92.0%
+
+------------------------------------------------------------
 FAILED TASKS:
 ------------------------------------------------------------
   runs/gpt5.1-low/fail/0001_20251204_224010/tests.log: 9/11 passed, 2 failed

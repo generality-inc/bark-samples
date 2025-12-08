@@ -17,6 +17,18 @@ Individual tests:
   Pass rate: 64.1%
 
 ------------------------------------------------------------
+BREAKDOWN BY CATEGORY:
+------------------------------------------------------------
+  tool_call:
+    Total: 231, Passed: 207, Failed: 24, Rate: 89.6%
+  read_document:
+    Total: 98, Passed: 23, Failed: 75, Rate: 23.5%
+  tool_order:
+    Total: 82, Passed: 8, Failed: 74, Rate: 9.8%
+  db_diff:
+    Total: 112, Passed: 97, Failed: 15, Rate: 86.6%
+
+------------------------------------------------------------
 FAILED TASKS:
 ------------------------------------------------------------
   runs/kimi-k2-thinking/fail/0001_20251203_232558/tests.log: 7/11 passed, 4 failed

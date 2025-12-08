@@ -17,6 +17,18 @@ Individual tests:
   Pass rate: 52.8%
 
 ------------------------------------------------------------
+BREAKDOWN BY CATEGORY:
+------------------------------------------------------------
+  tool_call:
+    Total: 231, Passed: 189, Failed: 42, Rate: 81.8%
+  read_document:
+    Total: 98, Passed: 1, Failed: 97, Rate: 1.0%
+  tool_order:
+    Total: 82, Passed: 0, Failed: 82, Rate: 0.0%
+  db_diff:
+    Total: 112, Passed: 86, Failed: 26, Rate: 76.8%
+
+------------------------------------------------------------
 FAILED TASKS:
 ------------------------------------------------------------
   runs/qwen3-235b-a22b/fail/0001_20251204_012826/tests.log: 7/11 passed, 4 failed
