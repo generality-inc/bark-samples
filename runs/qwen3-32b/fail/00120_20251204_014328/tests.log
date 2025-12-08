@@ -1,0 +1,48 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✓ test_correct_tables_modified: PASS
+  Correct tables modified: auth_codes, cards, card_lifecycle_events, card_number_mappings
+
+✗ test_read_identity_verification_sop: FAIL
+  Tool 'read_document' was not called
+
+✗ test_identity_sop_before_otp: FAIL
+  Tools not called: read_document({'title': 'Customer Identify Verification for interactions'})
+
+✗ test_read_document: FAIL
+  Tool 'read_document' was not called
+
+✓ test_search_user_called: PASS
+  search_user called with ryan.hogan@icloud.com
+
+✓ test_send_otp_called: PASS
+  send_otp called with user_id 4548825734
+
+✓ test_verify_otp_succeeded: PASS
+  verify_otp succeeded
+
+✓ test_auth_session_created: PASS
+  Authentication successful, OTP used and session created
+
+✓ test_get_user_addresses_called: PASS
+  get_user_addresses was called
+
+✓ test_reissue_card_called: PASS
+  reissue_card called with correct card details and reason expired
+
+✓ test_exact_table_changes: PASS
+  Only expected DB changes occurred
+
+✗ test_tool_order: FAIL
+  Tools not called: read_document({'title': 'Replace or Reissue Debit Card'})
+
+============================================================
+SUMMARY
+============================================================
+Total: 12
+Passed: 8
+Failed: 4
+============================================================

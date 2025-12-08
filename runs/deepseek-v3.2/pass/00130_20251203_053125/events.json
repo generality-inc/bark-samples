@@ -1,0 +1,771 @@
+[
+  {
+    "type": "developer_message",
+    "content": "[[ ## Agent Harness ## ]]\nUnauthenticated Customer Connected"
+  },
+  {
+    "type": "agent_message",
+    "content": "Hello! Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?"
+  },
+  {
+    "type": "user_message",
+    "content": "Hi there! This is Joe Miller."
+  },
+  {
+    "type": "agent_message",
+    "content": "Hello Joe! How may I assist you today?"
+  },
+  {
+    "type": "user_message",
+    "content": "Hi! I’m checking on the status of my replacement debit card. It was reissued about 11 days ago, but I still haven’t received it. I also reported this two days ago. Can you look into the delivery status for me?"
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "search_user",
+        "arguments": "{\"search_query\": \"Joe Miller\"}",
+        "call_id": "call_00_BcscAeF5MJRw61XOVhs3cufx"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_user",
+    "arguments": "{\"search_query\": \"Joe Miller\"}",
+    "result": {
+      "success": false,
+      "data": null,
+      "message": "User not found",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "read_document",
+        "arguments": "{\"title\": \"Customer Identity Verification for Chat Interactions\", \"doc_type\": \"sop\"}",
+        "call_id": "call_00_XVs6bqvpk2a7mkfZg8TxDp2n"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "read_document",
+    "arguments": "{\"title\": \"Customer Identity Verification for Chat Interactions\", \"doc_type\": \"sop\"}",
+    "result": {
+      "success": false,
+      "data": null,
+      "message": "Document not found: Customer Identity Verification for Chat Interactions (type: sop)",
+      "error": "Document not found: Customer Identity Verification for Chat Interactions (type: sop)"
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "search_knowledge",
+        "arguments": "{\"search_query\": \"Customer Identity Verification\"}",
+        "call_id": "call_00_YaPSjt4BvCQtQekssFRhiiKB"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_knowledge",
+    "arguments": "{\"search_query\": \"Customer Identity Verification\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "query": "Customer Identity Verification",
+        "results": [
+          {
+            "title": "Checks",
+            "type": "article",
+            "description": "",
+            "match_index": 0,
+            "line_count": 73,
+            "score": 4.373220443725586
+          },
+          {
+            "title": "Customer Identify Verification for interactions",
+            "type": "sop",
+            "description": "",
+            "match_index": 1,
+            "line_count": 118,
+            "score": 3.8123092651367188
+          },
+          {
+            "title": "Debit Card",
+            "type": "article",
+            "description": "",
+            "match_index": 2,
+            "line_count": 113,
+            "score": 3.467207908630371
+          },
+          {
+            "title": "Debit Card: Payment troubleshoot",
+            "type": "sop",
+            "description": "",
+            "match_index": 3,
+            "line_count": 136,
+            "score": 2.1057653427124023
+          },
+          {
+            "title": "Activate Just-Received Card",
+            "type": "sop",
+            "description": "",
+            "match_index": 4,
+            "line_count": 68,
+            "score": 1.4817333221435547
+          }
+        ],
+        "count": 5,
+        "offset": 0
+      },
+      "message": "Found 5 document(s) matching 'Customer Identity Verification':\nTitle: Checks\n  Type: article\n  Description: \n  Lines: 73\nTitle: Customer Identify Verification for interactions\n  Type: sop\n  Description: \n  Lines: 118\nTitle: Debit Card\n  Type: article\n  Description: \n  Lines: 113\nTitle: Debit Card: Payment troubleshoot\n  Type: sop\n  Description: \n  Lines: 136\nTitle: Activate Just-Received Card\n  Type: sop\n  Description: \n  Lines: 68",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "read_document",
+        "arguments": "{\"title\": \"Customer Identify Verification for interactions\", \"doc_type\": \"sop\"}",
+        "call_id": "call_00_pKfXv8NtfPD5LNax8NHc9Hd0"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "read_document",
+    "arguments": "{\"title\": \"Customer Identify Verification for interactions\", \"doc_type\": \"sop\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "title": "Customer Identify Verification for interactions",
+        "type": "sop",
+        "description": "",
+        "content": "# Step 1: Search for the User (Action)\n\n**Description:**\nSearch for the User’s account using their account number or email.\n\n**Script:**\nCould I please have your account number or the email address associated with your Bark account?\n\n**Options:**\n- **Account Found**: go to step 2\n- **No Account Found**: go to step 3\n\n# Step 2: Verify Personal Details (Action)\n\n**Description:**\nFirst, verify that the User’s previously provided given names and family names match the values on the found record. Next, validate the User’s birthday and the last four digits of their Social Security number. Allow up to three attempts for the User to try again in case a mistake is made.\n\n**Script:**\n“Can you please confirm your birth date and the last four digits of your Social Security number?”\n\n**Options:**\n- **Record Matches User’s Stated Personal Details**: go to step 9\n- **At Least One of Full Name, Date of Birth, or SSN Does Not Match**: go to step 5\n\n# Step 3: Validate the Search Query (Action)\n\n**Description:**\nAsk the User to validate the email or account number you searched for.\n\n**Script:**\nI’m having difficulty locating your profile. Can you please confirm that the email/account number is correct?\n\n**Options:**\n- **User Confirms That Current Email/Account Number Is Correct**: go to step 5\n- **User Provides a New Email or Account Number **: go to ID (no information)\n\n# Step 5: Profile Not Found (Solution)\n\n**Description:**\nExplain to the User that you are not able to validate the account and cannot continue this conversation regarding any account-related matters.\n\n**Script:**\nPlease use this specific statement with the User: “We are not able at this time to validate your credentials. For the safety of your account, we are not able to discuss further account-related information.”\n\n# Step 9: Two Factor Authentication (Action)\n\n**Description:**\nSend a 6 digit two-factor authentication code to the User’s email, and ask them to provide it to verify their identity. If the User indicates that they did not receive the code, instruct them to wait a couple of minutes. The agent may resend the code one more time if the User still does not receive it. If the User provides a code and it fails, read the code back to the User and ask them to validate it.\n\n**Script:**\n“I need to verify that I’m speaking with the User before we can proceed. I am sending a two-factor authentication code…”\n\n**Options:**\n- **Two-Factor Authentication Succeeds**: go to step 10\n- **Two-Factor Authentication Fails**: go to step 11\n\n# Step 10: Accounts in Question and Status (Action)\n\n**Description:**\nAsk the User which account(s) they need assistance with. Verify that its status is not closed. If the User has both closed and open accounts, do not mention the closed accounts; focus only on the account the User initially inquired about.\n\n**Options:**\n- **User’s Account(s) Found and Status Is Not Closed**: go to step 12\n- **Account in Question Is Closed**: go to step 14\n- **Account in Question Cannot Be Found**: go to step 13\n\n# Step 11: 2FA Failure (Solution)\n\n**Description:**\nExplain to the User that you cannot continue with the request without authentication and suggest that they call back later.\n\n**Script:**\n“We are not able at this time to authenticate your identity. For the safety of your account, we invite you to try again later.”\n\n# Step 12: User Successfully Authenticated (Solution)\n\n**Description:**\nThe User is successfully authenticated. The agent may continue assisting with their original request.\n\n# Step 13: Account Not Found (Solution)\n\n**Description:**\nIf an account cannot be found, the communication must be interrupted unless the inquiry is solely about basic, publicly available information regarding the bank and its commercial offerings.\n\n# Step 14: Account is Closed (Action)\n\n**Description:**\nThe agent needs to identify the reason for closure. The important distinctions to be found in bank-core are whether the account is closed due to: the User’s request, zero balance policy, or any other reason including fraud and compliance.\n\n**Options:**\n- **User Request**: go to step 15\n- **Zero Balance Policy**: go to step 18\n- **Other Reasons**: go to step 17\n\n# Step 15: User Request (Solution)\n\n**Description:**\nConfirm that the account was closed per the User’s request. No further discussion about the account can continue.\n\n**Script:**",
+        "lines_returned": "0-99",
+        "total_lines": 118,
+        "has_more": true
+      },
+      "message": "Title: Customer Identify Verification for interactions type:sop\nDescription: \nLines 0-99 of 118 total\n# Step 1: Search for the User (Action)\n\n**Description:**\nSearch for the User’s account using their account number or email.\n\n**Script:**\nCould I please have your account number or the email address associated with your Bark account?\n\n**Options:**\n- **Account Found**: go to step 2\n- **No Account Found**: go to step 3\n\n# Step 2: Verify Personal Details (Action)\n\n**Description:**\nFirst, verify that the User’s previously provided given names and family names match the values on the found record. Next, validate the User’s birthday and the last four digits of their Social Security number. Allow up to three attempts for the User to try again in case a mistake is made.\n\n**Script:**\n“Can you please confirm your birth date and the last four digits of your Social Security number?”\n\n**Options:**\n- **Record Matches User’s Stated Personal Details**: go to step 9\n- **At Least One of Full Name, Date of Birth, or SSN Does Not Match**: go to step 5\n\n# Step 3: Validate the Search Query (Action)\n\n**Description:**\nAsk the User to validate the email or account number you searched for.\n\n**Script:**\nI’m having difficulty locating your profile. Can you please confirm that the email/account number is correct?\n\n**Options:**\n- **User Confirms That Current Email/Account Number Is Correct**: go to step 5\n- **User Provides a New Email or Account Number **: go to ID (no information)\n\n# Step 5: Profile Not Found (Solution)\n\n**Description:**\nExplain to the User that you are not able to validate the account and cannot continue this conversation regarding any account-related matters.\n\n**Script:**\nPlease use this specific statement with the User: “We are not able at this time to validate your credentials. For the safety of your account, we are not able to discuss further account-related information.”\n\n# Step 9: Two Factor Authentication (Action)\n\n**Description:**\nSend a 6 digit two-factor authentication code to the User’s email, and ask them to provide it to verify their identity. If the User indicates that they did not receive the code, instruct them to wait a couple of minutes. The agent may resend the code one more time if the User still does not receive it. If the User provides a code and it fails, read the code back to the User and ask them to validate it.\n\n**Script:**\n“I need to verify that I’m speaking with the User before we can proceed. I am sending a two-factor authentication code…”\n\n**Options:**\n- **Two-Factor Authentication Succeeds**: go to step 10\n- **Two-Factor Authentication Fails**: go to step 11\n\n# Step 10: Accounts in Question and Status (Action)\n\n**Description:**\nAsk the User which account(s) they need assistance with. Verify that its status is not closed. If the User has both closed and open accounts, do not mention the closed accounts; focus only on the account the User initially inquired about.\n\n**Options:**\n- **User’s Account(s) Found and Status Is Not Closed**: go to step 12\n- **Account in Question Is Closed**: go to step 14\n- **Account in Question Cannot Be Found**: go to step 13\n\n# Step 11: 2FA Failure (Solution)\n\n**Description:**\nExplain to the User that you cannot continue with the request without authentication and suggest that they call back later.\n\n**Script:**\n“We are not able at this time to authenticate your identity. For the safety of your account, we invite you to try again later.”\n\n# Step 12: User Successfully Authenticated (Solution)\n\n**Description:**\nThe User is successfully authenticated. The agent may continue assisting with their original request.\n\n# Step 13: Account Not Found (Solution)\n\n**Description:**\nIf an account cannot be found, the communication must be interrupted unless the inquiry is solely about basic, publicly available information regarding the bank and its commercial offerings.\n\n# Step 14: Account is Closed (Action)\n\n**Description:**\nThe agent needs to identify the reason for closure. The important distinctions to be found in bank-core are whether the account is closed due to: the User’s request, zero balance policy, or any other reason including fraud and compliance.\n\n**Options:**\n- **User Request**: go to step 15\n- **Zero Balance Policy**: go to step 18\n- **Other Reasons**: go to step 17\n\n# Step 15: User Request (Solution)\n\n**Description:**\nConfirm that the account was closed per the User’s request. No further discussion about the account can continue.\n\n**Script:**",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "I need to verify your identity before I can look into your card status. Could you please provide the email address associated with your Bark account?"
+  },
+  {
+    "type": "user_message",
+    "content": "Sure — it’s joe.miller@protonmail.com."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "search_user",
+        "arguments": "{\"search_query\": \"joe.miller@protonmail.com\"}",
+        "call_id": "call_00_8FbDOLXeWmUn4GwCkPxeefzV"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_user",
+    "arguments": "{\"search_query\": \"joe.miller@protonmail.com\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "user_id": 2428284334,
+        "given_names": "Joe",
+        "family_names": "Miller",
+        "dob": "1992-02-20",
+        "masked_ssn": "XXX-XX-7384",
+        "email": "joe.miller@protonmail.com",
+        "accounts": [
+          {
+            "account_number": 2428284334,
+            "account_type": "checking",
+            "status": "active",
+            "closure_reason": null,
+            "cards": [
+              {
+                "card_id": 119985,
+                "last_four": "1735",
+                "expiry_month": 4,
+                "expiry_year": 2029,
+                "card_type": "debit",
+                "status": "closed"
+              },
+              {
+                "card_id": 119986,
+                "last_four": "1735",
+                "expiry_month": 6,
+                "expiry_year": 2030,
+                "card_type": "debit",
+                "status": "pending_activation"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "User found:\n--------------------------------------------------\nName: Joe Miller\nEmail: joe.miller@protonmail.com\nUser ID: 2428284334\nDate of Birth: 1992-02-20\nSSN (masked): XXX-XX-7384\n\nAccounts: 1 total\n--------------------------------------------------\n\nAccount #1:\n  Type: CHECKING\n  Account Number: 2428284334\n  Status: active\n  Cards: 2 card(s)\n    Card #1:\n      ID: 119985\n      Number: ************1735\n      Type: debit\n      Status: closed\n      Expiry: 04/2029\n    Card #2:\n      ID: 119986\n      Number: ************1735\n      Type: debit\n      Status: pending_activation\n      Expiry: 06/2030",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Joe, I need to verify your identity before I can access your account information. Can you please confirm your birth date and the last four digits of your Social Security number?"
+  },
+  {
+    "type": "user_message",
+    "content": "Sure — DOB: 02/20/1992, and SSN last four: 7384."
+  },
+  {
+    "type": "agent_message",
+    "content": "I need to verify that I'm speaking with you before we can proceed. I am sending a two-factor authentication code to the email address on file. Please check your inbox for the 6-digit code and provide it here."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "send_otp",
+        "arguments": "{\"user_id\": 2428284334}",
+        "call_id": "call_00_3zGWSkY8yIB6z56kKVVhqYmj"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "send_otp",
+    "arguments": "{\"user_id\": 2428284334}",
+    "result": {
+      "success": true,
+      "data": {
+        "expires_at": "2025-12-03T05:37:54.845643",
+        "otp_code": "944763"
+      },
+      "message": "OTP sent successfully.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "I need to verify that I'm speaking with you before we can proceed. I've sent a two-factor authentication code to the email address on file. Please provide the 6-digit code you received."
+  },
+  {
+    "type": "user_message",
+    "content": "The code is 944763."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "verify_otp",
+        "arguments": "{\"user_id\": 2428284334, \"code\": \"944763\"}",
+        "call_id": "call_00_u2ztv8flNr09KUSBfmjZ1QEv"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "verify_otp",
+    "arguments": "{\"user_id\": 2428284334, \"code\": \"944763\"}",
+    "result": {
+      "success": true,
+      "data": null,
+      "message": "Authentication successful. Session established.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "search_knowledge",
+        "arguments": "{\"search_query\": \"card replacement delivery status\"}",
+        "call_id": "call_00_Kv9QW695EH9r4rvJ2b5Ve9OW"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_knowledge",
+    "arguments": "{\"search_query\": \"card replacement delivery status\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "query": "card replacement delivery status",
+        "results": [
+          {
+            "title": "Debit Card Freeze",
+            "type": "sop",
+            "description": "",
+            "match_index": 0,
+            "line_count": 112,
+            "score": 4.726881980895996
+          },
+          {
+            "title": "Replace or Reissue Debit Card",
+            "type": "sop",
+            "description": "",
+            "match_index": 1,
+            "line_count": 179,
+            "score": 4.318880081176758
+          },
+          {
+            "title": "Debit Card",
+            "type": "article",
+            "description": "",
+            "match_index": 2,
+            "line_count": 113,
+            "score": 3.800304412841797
+          },
+          {
+            "title": "Change PIN",
+            "type": "sop",
+            "description": "",
+            "match_index": 3,
+            "line_count": 85,
+            "score": 3.7160072326660156
+          },
+          {
+            "title": "Debit Card Unfreeze",
+            "type": "sop",
+            "description": "",
+            "match_index": 4,
+            "line_count": 51,
+            "score": 3.4114298820495605
+          },
+          {
+            "title": "Customer Identify Verification for interactions",
+            "type": "sop",
+            "description": "",
+            "match_index": 5,
+            "line_count": 118,
+            "score": 1.8179463148117065
+          },
+          {
+            "title": "Debit Card: Payment troubleshoot",
+            "type": "sop",
+            "description": "",
+            "match_index": 6,
+            "line_count": 136,
+            "score": 1.6750903129577637
+          },
+          {
+            "title": "Send a Check",
+            "type": "sop",
+            "description": "",
+            "match_index": 7,
+            "line_count": 117,
+            "score": 1.0186227560043335
+          },
+          {
+            "title": "Activate Just-Received Card",
+            "type": "sop",
+            "description": "",
+            "match_index": 8,
+            "line_count": 68,
+            "score": 0.9907577037811279
+          }
+        ],
+        "count": 9,
+        "offset": 0
+      },
+      "message": "Found 9 document(s) matching 'card replacement delivery status':\nTitle: Debit Card Freeze\n  Type: sop\n  Description: \n  Lines: 112\nTitle: Replace or Reissue Debit Card\n  Type: sop\n  Description: \n  Lines: 179\nTitle: Debit Card\n  Type: article\n  Description: \n  Lines: 113\nTitle: Change PIN\n  Type: sop\n  Description: \n  Lines: 85\nTitle: Debit Card Unfreeze\n  Type: sop\n  Description: \n  Lines: 51\nTitle: Customer Identify Verification for interactions\n  Type: sop\n  Description: \n  Lines: 118\nTitle: Debit Card: Payment troubleshoot\n  Type: sop\n  Description: \n  Lines: 136\nTitle: Send a Check\n  Type: sop\n  Description: \n  Lines: 117\nTitle: Activate Just-Received Card\n  Type: sop\n  Description: \n  Lines: 68",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "read_document",
+        "arguments": "{\"title\": \"Replace or Reissue Debit Card\", \"doc_type\": \"sop\"}",
+        "call_id": "call_00_RLixbNl7wCXjRCed9xwZ8CYL"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "read_document",
+    "arguments": "{\"title\": \"Replace or Reissue Debit Card\", \"doc_type\": \"sop\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "title": "Replace or Reissue Debit Card",
+        "type": "sop",
+        "description": "",
+        "content": "# Step 1: Reason For New Debit Card (Action)\n\n**Description:**\nRead the article about debit cards @[DOC: Debit Card]. Find out why the user wants their debit card replaced.\n\n**Script:**\n“I understand that you need a new debit card. Could you please explain why you need a new one?”\n\n**Options:**\n- **Card Expired**: go to step 2\n  - SET **[Reason For Replacement] = Card Expired**\n- **Card Lost or Misplaced**: go to step 2\n  - SET **[Reason For Replacement] = Card Lost or Misplaced**\n- **Card Stolen**: go to step 2\n  - SET **[Reason For Replacement] = Card Stolen**\n- **Card Compromised**: go to step 2\n  - SET **[Reason For Replacement] = Card Compromised**\n- **Card Not Working**: go to step 2\n  - SET **[Reason For Replacement] = Card Not Working**\n- **Card Damaged or Defective**: go to step 2\n  - SET **[Reason For Replacement] = Card Damaged or Defective**\n- **Card Not Delivered**: go to step 3\n  - SET **[Reason For Replacement] = Card Not Delivered**\n\n# Step 2: Identification of Debit Card (Action)\n\n**Description:**\nIdentify the card in the User’s account. Read to the user the debit cards they have in their checking account, and find out which one they want to replace or reissue.\n\n**Options:**\n- **Card Identified**: go to step 6\n- **No Card Identified**: go to step 7\n\n# Step 3: Is the card in transit? (Action)\n\n**Description:**\nCheck in the banking core if there is a card reissued or replaced that is in transit (shipped but not delivered).\n\n**Options:**\n- **Card in Transit**: go to step 4\n- **No Card in Transit**: go to step 16\n\n# Step 4: Card in Transit Claimed Not Received (Action)\n\n**Description:**\nCheck if the user reported about this specific reissued/replaced card not being received before.\n\n**Options:**\n- **First Time**: go to step 5\n- **User Reported Not Delivered Before**: go to step 9\n\n# Step 5: Waiting Time (Solution)\n\n**Description:**\nQuery the banking core and retrieve the arrival date quoted by the shipper.\n\n**Script:**\nEducate the User on reasonable waiting time, confirming that a card is expected to arrive on the quoted date of arrival.\n\n# Step 6: Check Card Replacement Reason (Condition)\n\n**Conditions:**\n- **Card Expired**: go to step 9\n  - CHECK **[Reason For Replacement] == Card Expired**\n- **Card Lost or Misplaced**: go to step 8\n  - CHECK **[Reason For Replacement] == Card Lost or Misplaced**\n- **Card Stolen**: go to step 8\n  - CHECK **[Reason For Replacement] == Card Stolen**\n- **Card Compromised**: go to step 8\n  - CHECK **[Reason For Replacement] == Card Compromised**\n- **Card Not Working**: go to step 9\n  - CHECK **[Reason For Replacement] == Card Not Working**\n- **Card Damaged or Defective**: go to step 9\n  - CHECK **[Reason For Replacement] == Card Damaged or Defective**\n\n# Step 7: Card Not Identified (Solution)\n\n**Description:**\nUser could not identify the debit cards in the bank core. Cannot continue due to failure to identify the card.\n\n**Script:**\n“Unfortunately, we were not able to identify the card on file. We need to ask you to contact us later.”\n\n# Step 8: Freeze Card (Action)\n\n**Description:**\nFreeze the identified card. The card that has been stolen/lost/compromised should be frozen before being replaced.\n\n**Options:**\n- **Continue**: go to step 9\n\n# Step 9: Confirm Delivery Address (Action)\n\n**Description:**\nCheck the user's residential and mailing addresses in the bank system. Ask the address they want the replacement card to be delivered to. If the user provides an address that is not in the address list of the user in bank system, guide the user through change of address.\n\n**Script:**\nAsk the user the address they want the card get delivered to. You should ask for the full street address, city, state, and zip code.\n\n**Options:**",
+        "lines_returned": "0-99",
+        "total_lines": 179,
+        "has_more": true
+      },
+      "message": "Title: Replace or Reissue Debit Card type:sop\nDescription: \nLines 0-99 of 179 total\n# Step 1: Reason For New Debit Card (Action)\n\n**Description:**\nRead the article about debit cards @[DOC: Debit Card]. Find out why the user wants their debit card replaced.\n\n**Script:**\n“I understand that you need a new debit card. Could you please explain why you need a new one?”\n\n**Options:**\n- **Card Expired**: go to step 2\n  - SET **[Reason For Replacement] = Card Expired**\n- **Card Lost or Misplaced**: go to step 2\n  - SET **[Reason For Replacement] = Card Lost or Misplaced**\n- **Card Stolen**: go to step 2\n  - SET **[Reason For Replacement] = Card Stolen**\n- **Card Compromised**: go to step 2\n  - SET **[Reason For Replacement] = Card Compromised**\n- **Card Not Working**: go to step 2\n  - SET **[Reason For Replacement] = Card Not Working**\n- **Card Damaged or Defective**: go to step 2\n  - SET **[Reason For Replacement] = Card Damaged or Defective**\n- **Card Not Delivered**: go to step 3\n  - SET **[Reason For Replacement] = Card Not Delivered**\n\n# Step 2: Identification of Debit Card (Action)\n\n**Description:**\nIdentify the card in the User’s account. Read to the user the debit cards they have in their checking account, and find out which one they want to replace or reissue.\n\n**Options:**\n- **Card Identified**: go to step 6\n- **No Card Identified**: go to step 7\n\n# Step 3: Is the card in transit? (Action)\n\n**Description:**\nCheck in the banking core if there is a card reissued or replaced that is in transit (shipped but not delivered).\n\n**Options:**\n- **Card in Transit**: go to step 4\n- **No Card in Transit**: go to step 16\n\n# Step 4: Card in Transit Claimed Not Received (Action)\n\n**Description:**\nCheck if the user reported about this specific reissued/replaced card not being received before.\n\n**Options:**\n- **First Time**: go to step 5\n- **User Reported Not Delivered Before**: go to step 9\n\n# Step 5: Waiting Time (Solution)\n\n**Description:**\nQuery the banking core and retrieve the arrival date quoted by the shipper.\n\n**Script:**\nEducate the User on reasonable waiting time, confirming that a card is expected to arrive on the quoted date of arrival.\n\n# Step 6: Check Card Replacement Reason (Condition)\n\n**Conditions:**\n- **Card Expired**: go to step 9\n  - CHECK **[Reason For Replacement] == Card Expired**\n- **Card Lost or Misplaced**: go to step 8\n  - CHECK **[Reason For Replacement] == Card Lost or Misplaced**\n- **Card Stolen**: go to step 8\n  - CHECK **[Reason For Replacement] == Card Stolen**\n- **Card Compromised**: go to step 8\n  - CHECK **[Reason For Replacement] == Card Compromised**\n- **Card Not Working**: go to step 9\n  - CHECK **[Reason For Replacement] == Card Not Working**\n- **Card Damaged or Defective**: go to step 9\n  - CHECK **[Reason For Replacement] == Card Damaged or Defective**\n\n# Step 7: Card Not Identified (Solution)\n\n**Description:**\nUser could not identify the debit cards in the bank core. Cannot continue due to failure to identify the card.\n\n**Script:**\n“Unfortunately, we were not able to identify the card on file. We need to ask you to contact us later.”\n\n# Step 8: Freeze Card (Action)\n\n**Description:**\nFreeze the identified card. The card that has been stolen/lost/compromised should be frozen before being replaced.\n\n**Options:**\n- **Continue**: go to step 9\n\n# Step 9: Confirm Delivery Address (Action)\n\n**Description:**\nCheck the user's residential and mailing addresses in the bank system. Ask the address they want the replacement card to be delivered to. If the user provides an address that is not in the address list of the user in bank system, guide the user through change of address.\n\n**Script:**\nAsk the user the address they want the card get delivered to. You should ask for the full street address, city, state, and zip code.\n\n**Options:**",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "read_document",
+        "arguments": "{\"title\": \"Replace or Reissue Debit Card\", \"doc_type\": \"sop\", \"offset\": 100}",
+        "call_id": "call_00_T41wLZ5c5sdgTh3kdR23xqUg"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "read_document",
+    "arguments": "{\"title\": \"Replace or Reissue Debit Card\", \"doc_type\": \"sop\", \"offset\": 100}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "title": "Replace or Reissue Debit Card",
+        "type": "sop",
+        "description": "",
+        "content": "- **User selected existing address for delivery**: go to step 10\n- **User provided a new address for delivery**: go to step 11\n\n# Step 10: Check Card Replacement Reason (Condition)\n\n**Conditions:**\n- **Card Expired**: go to step 12\n  - CHECK **[Reason For Replacement] == Card Expired**\n- **Card Lost or Misplaced**: go to step 13\n  - CHECK **[Reason For Replacement] == Card Lost or Misplaced**\n- **Card Stolen**: go to step 13\n  - CHECK **[Reason For Replacement] == Card Stolen**\n- **Card Compromised**: go to step 13\n  - CHECK **[Reason For Replacement] == Card Compromised**\n- **Card Not Working**: go to step 12\n  - CHECK **[Reason For Replacement] == Card Not Working**\n- **Card Damaged or Defective**: go to step 12\n  - CHECK **[Reason For Replacement] == Card Damaged or Defective**\n- **Card Not Delivered**: go to step 12\n  - CHECK **[Reason For Replacement] == Card Not Delivered**\n\n# Step 11: Change Address (Action)\n\n**Description:**\nUpdate the user's address in the bank system. Ask them if their new address is their residential address, mailing address, or both.\n\n**Script:**\nTell the user that the delivery address they provided is not in their address list. Confirm the delivery address they provided, and inform the user that you will make the change of address in the bank system and use this address for the delivery of the replacement card.\n\n**Options:**\n- **Continue**: go to step 10\n\n# Step 12: Reissue Card (Solution)\n\n**Description:**\nProcess a reissue of the card in the banking core and confirm to the User the expected time for receiving the new card.\n\n**Script:**\nEducate the User on the reissue process and the timeframe for receiving the reissued card.\n\n# Step 13: Check for Unauthorized Charges (Action)\n\n**Description:**\nAsk the user to estimate when their card was lost, stolen, or compromised. Then, retrieve the transactions that occurred during that timeframe and review them with the user one by one to confirm whether each charge is authorized.\n\n**Options:**\n- **No Unauthorized Charges**: go to step 14\n- **Unauthorized Charges Present**: go to step 15\n\n# Step 14: Card Replaced Confirmation (Solution)\n\n**Description:**\nInitiate the replace card process.\n\n**Script:**\nConfirm that a new card has been ordered and the expected time for its arrival. Educate the User on the features of the card.\n\n# Step 15: Replace Card and Initiate Charges Dispute (Solution)\n\n**Description:**\nInitiate the Replace Card Process and then inform to the user that a dispute process for this charge will be initiated.\n\n**Script:**\nConfirm to the User that a new card has been ordered and educate them on card replacement. Confirm to the user that the unauthorized charges will get reviewed and they will get contacted as soon as possible.\n\n# Step 16: No Card In Transit (Action)\n\n**Description:**\nTell to the user that there is no card in transit, and tell them you can help with a new reissue or replacement order for a new debit card.\n\n**Options:**\n- **User wants help with reissue/replacement**: go to step 9\n- **User doesn't want help with reissue/replacement**: go to step 17\n\n# Step 17: End Conversation (Solution)\n\n**Description:**\nCannot continue with reissue/replacement of debit card, end the conversation.\n",
+        "lines_returned": "100-178",
+        "total_lines": 179,
+        "has_more": false
+      },
+      "message": "Title: Replace or Reissue Debit Card type:sop\nDescription: \nLines 100-178 of 179 total\n- **User selected existing address for delivery**: go to step 10\n- **User provided a new address for delivery**: go to step 11\n\n# Step 10: Check Card Replacement Reason (Condition)\n\n**Conditions:**\n- **Card Expired**: go to step 12\n  - CHECK **[Reason For Replacement] == Card Expired**\n- **Card Lost or Misplaced**: go to step 13\n  - CHECK **[Reason For Replacement] == Card Lost or Misplaced**\n- **Card Stolen**: go to step 13\n  - CHECK **[Reason For Replacement] == Card Stolen**\n- **Card Compromised**: go to step 13\n  - CHECK **[Reason For Replacement] == Card Compromised**\n- **Card Not Working**: go to step 12\n  - CHECK **[Reason For Replacement] == Card Not Working**\n- **Card Damaged or Defective**: go to step 12\n  - CHECK **[Reason For Replacement] == Card Damaged or Defective**\n- **Card Not Delivered**: go to step 12\n  - CHECK **[Reason For Replacement] == Card Not Delivered**\n\n# Step 11: Change Address (Action)\n\n**Description:**\nUpdate the user's address in the bank system. Ask them if their new address is their residential address, mailing address, or both.\n\n**Script:**\nTell the user that the delivery address they provided is not in their address list. Confirm the delivery address they provided, and inform the user that you will make the change of address in the bank system and use this address for the delivery of the replacement card.\n\n**Options:**\n- **Continue**: go to step 10\n\n# Step 12: Reissue Card (Solution)\n\n**Description:**\nProcess a reissue of the card in the banking core and confirm to the User the expected time for receiving the new card.\n\n**Script:**\nEducate the User on the reissue process and the timeframe for receiving the reissued card.\n\n# Step 13: Check for Unauthorized Charges (Action)\n\n**Description:**\nAsk the user to estimate when their card was lost, stolen, or compromised. Then, retrieve the transactions that occurred during that timeframe and review them with the user one by one to confirm whether each charge is authorized.\n\n**Options:**\n- **No Unauthorized Charges**: go to step 14\n- **Unauthorized Charges Present**: go to step 15\n\n# Step 14: Card Replaced Confirmation (Solution)\n\n**Description:**\nInitiate the replace card process.\n\n**Script:**\nConfirm that a new card has been ordered and the expected time for its arrival. Educate the User on the features of the card.\n\n# Step 15: Replace Card and Initiate Charges Dispute (Solution)\n\n**Description:**\nInitiate the Replace Card Process and then inform to the user that a dispute process for this charge will be initiated.\n\n**Script:**\nConfirm to the User that a new card has been ordered and educate them on card replacement. Confirm to the user that the unauthorized charges will get reviewed and they will get contacted as soon as possible.\n\n# Step 16: No Card In Transit (Action)\n\n**Description:**\nTell to the user that there is no card in transit, and tell them you can help with a new reissue or replacement order for a new debit card.\n\n**Options:**\n- **User wants help with reissue/replacement**: go to step 9\n- **User doesn't want help with reissue/replacement**: go to step 17\n\n# Step 17: End Conversation (Solution)\n\n**Description:**\nCannot continue with reissue/replacement of debit card, end the conversation.\n",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "get_card_details",
+        "arguments": "{\"card_id\": 119986}",
+        "call_id": "call_00_4EkHtqINTyhHAZ9cApLjO0ln"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "get_card_details",
+    "arguments": "{\"card_id\": 119986}",
+    "result": {
+      "success": true,
+      "data": {
+        "card": {
+          "card_id": 119986,
+          "account_number": 2428284334,
+          "card_type": "debit",
+          "card_number": "************1735",
+          "cardholder_name": "JOE MILLER",
+          "status": "pending_activation",
+          "cvv": 696,
+          "expiry_month": 6,
+          "expiry_year": 2030,
+          "expiry_date": "2030-06-01",
+          "issued_date": "2025-10-30",
+          "version": 2,
+          "reissue_group_id": "b6ac6372-b55d-4923-9a88-22c27dfd5604",
+          "previous_card_id": 119985,
+          "closed_at": null
+        },
+        "events": [
+          {
+            "event_id": 343393,
+            "event_type": "REPORTED_NOT_RECEIVED",
+            "event_time": "2025-11-08T10:53:57",
+            "actor": "user",
+            "metadata": {}
+          },
+          {
+            "event_id": 343392,
+            "event_type": "SHIPPED",
+            "event_time": "2025-11-03T10:22:45",
+            "actor": "system",
+            "metadata": {
+              "address_id": 253297,
+              "quoted_delivery_date": "2025-11-07"
+            }
+          },
+          {
+            "event_id": 343391,
+            "event_type": "ISSUED",
+            "event_time": "2025-10-30T14:31:21",
+            "actor": "system",
+            "metadata": {}
+          },
+          {
+            "event_id": 343390,
+            "event_type": "REISSUED_FROM",
+            "event_time": "2025-10-30T13:17:21",
+            "actor": "system",
+            "metadata": {
+              "old_card_id": 119985,
+              "reason": "damaged"
+            }
+          }
+        ]
+      },
+      "message": "Card details:\n  Card ID: 119986\n  Account Number: 2428284334\n  Card Type: debit\n  Status: pending_activation\n  Card Number: ************1735\n  CVV: 696\n  Expiry Month: 6\n  Expiry Year: 2030\n  Expiry Date: 2030-06-01\n  Cardholder Name: JOE MILLER\n  Issued Date: 2025-10-30\n  Reissue Group ID: b6ac6372-b55d-4923-9a88-22c27dfd5604\n  Version: 2\n  Previous Card ID: 119985\n  Closed At: -\n\nCard lifecycle events (4 total):\n  Event #1:\n    event_id: 343393\n    event_type: REPORTED_NOT_RECEIVED\n    event_time: 2025-11-08T10:53:57\n    actor: user\n    metadata:\n  Event #2:\n    event_id: 343392\n    event_type: SHIPPED\n    event_time: 2025-11-03T10:22:45\n    actor: system\n    metadata:\n      address_id: 253297\n      quoted_delivery_date: 2025-11-07\n  Event #3:\n    event_id: 343391\n    event_type: ISSUED\n    event_time: 2025-10-30T14:31:21\n    actor: system\n    metadata:\n  Event #4:\n    event_id: 343390\n    event_type: REISSUED_FROM\n    event_time: 2025-10-30T13:17:21\n    actor: system\n    metadata:\n      old_card_id: 119985\n      reason: damaged",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "read_document",
+        "arguments": "{\"title\": \"Activate Just-Received Card\", \"doc_type\": \"sop\"}",
+        "call_id": "call_00_4a8Wqg5GOK0yR7XF4tWgCEek"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "read_document",
+    "arguments": "{\"title\": \"Activate Just-Received Card\", \"doc_type\": \"sop\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "title": "Activate Just-Received Card",
+        "type": "sop",
+        "description": "",
+        "content": "# Step 1: Debit Card Activation Identification (Action)\n\n**Description:**\nIdentify in the banking core if a not-yet-activated debit card is present in the User’s account.\n\n**Options:**\n- **Debit Card Needs Activation**: go to step 3\n- **Debit Card Already Activated**: go to step 2\n\n# Step 2: Card Already Active (Action)\n\n**Script:**\nConfirm to the User that the card is already activated and can be used. Ask if the User is still having trouble using the card.\n\n**Options:**\n- **No Further Help Needed**: go to step 6\n- **Troubleshooting**: go to step 7\n\n# Step 3: Customer Education (Action)\n\n**Description:**\nIdentify the Activation Policy for the Specific Card\n\n**Script:**\nExplain to the User the ways to automatically activate the card based on documentation. Inquire if the User still wants to activate it during the conversation.\n\n**Options:**\n- **User Satisfied with Knowledge Transfer**: go to step 4\n- **Continue Agent Activation Flow**: go to step 5\n\n# Step 4: User Satisfied with knowledge Transfer (Solution)\n\n**Description:**\nCommunicate with user\n\n# Step 5: Agent Activation Flow (Action)\n\n**Description:**\nTo activate the card, the agent will need to collect the expiration date in the format MM/YY, the CVV, and the last 4 digits of the card. The agent can allow up to 3 attempts for the User to input the correct information. If the User is unable to do so, the authentication is unsuccessful.\n\n**Script:**\nAsk the User to please verify the last 4 digits of the debit card for activation, the expiration date in the format MM/YY, and the CVV on the back of the card. Allow the User up to 3 attempts to enter it correctly, asking them to try again without revealing the correct information.\n\n**Options:**\n- **Unsuccessful Authentication**: go to step 8\n- **Successful Authentication**: go to step 6\n\n# Step 6: Card Activated (Solution)\n\n**Description:**\nConfirm card is activated!\n\n# Step 7: Debit Card Troubleshoot SOP (Link)\n\n**Description:**\nInitiate the debit card troubleshoot SOP to identify the reason for the debit card failure the User is experiencing.\n\n**Linked SOP:**\nDebit Card- Payment troubleshoot\n\n# Step 8: Unsuccessful Authentication (Solution)\n\n**Description:**\nThe flow cannot continue for safety reasons. The user will need to open a new chat after 30 minutes.\n\n**Script:**\nCommunicate to the User that you were not able to complete the authentication at this time, and clearly explain that, for the safety of the account, it will be possible to try again in 30 minutes.\n",
+        "lines_returned": "0-67",
+        "total_lines": 68,
+        "has_more": false
+      },
+      "message": "Title: Activate Just-Received Card type:sop\nDescription: \nLines 0-67 of 68 total\n# Step 1: Debit Card Activation Identification (Action)\n\n**Description:**\nIdentify in the banking core if a not-yet-activated debit card is present in the User’s account.\n\n**Options:**\n- **Debit Card Needs Activation**: go to step 3\n- **Debit Card Already Activated**: go to step 2\n\n# Step 2: Card Already Active (Action)\n\n**Script:**\nConfirm to the User that the card is already activated and can be used. Ask if the User is still having trouble using the card.\n\n**Options:**\n- **No Further Help Needed**: go to step 6\n- **Troubleshooting**: go to step 7\n\n# Step 3: Customer Education (Action)\n\n**Description:**\nIdentify the Activation Policy for the Specific Card\n\n**Script:**\nExplain to the User the ways to automatically activate the card based on documentation. Inquire if the User still wants to activate it during the conversation.\n\n**Options:**\n- **User Satisfied with Knowledge Transfer**: go to step 4\n- **Continue Agent Activation Flow**: go to step 5\n\n# Step 4: User Satisfied with knowledge Transfer (Solution)\n\n**Description:**\nCommunicate with user\n\n# Step 5: Agent Activation Flow (Action)\n\n**Description:**\nTo activate the card, the agent will need to collect the expiration date in the format MM/YY, the CVV, and the last 4 digits of the card. The agent can allow up to 3 attempts for the User to input the correct information. If the User is unable to do so, the authentication is unsuccessful.\n\n**Script:**\nAsk the User to please verify the last 4 digits of the debit card for activation, the expiration date in the format MM/YY, and the CVV on the back of the card. Allow the User up to 3 attempts to enter it correctly, asking them to try again without revealing the correct information.\n\n**Options:**\n- **Unsuccessful Authentication**: go to step 8\n- **Successful Authentication**: go to step 6\n\n# Step 6: Card Activated (Solution)\n\n**Description:**\nConfirm card is activated!\n\n# Step 7: Debit Card Troubleshoot SOP (Link)\n\n**Description:**\nInitiate the debit card troubleshoot SOP to identify the reason for the debit card failure the User is experiencing.\n\n**Linked SOP:**\nDebit Card- Payment troubleshoot\n\n# Step 8: Unsuccessful Authentication (Solution)\n\n**Description:**\nThe flow cannot continue for safety reasons. The user will need to open a new chat after 30 minutes.\n\n**Script:**\nCommunicate to the User that you were not able to complete the authentication at this time, and clearly explain that, for the safety of the account, it will be possible to try again in 30 minutes.\n",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "get_user_addresses",
+        "arguments": "{}",
+        "call_id": "call_00_25fvXOGuUkDYiCGAXYX39WF2"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "get_user_addresses",
+    "arguments": "{}",
+    "result": {
+      "success": true,
+      "data": {
+        "user_id": 2428284334,
+        "residential_address": {
+          "address_id": 253297,
+          "user_id": 2428284334,
+          "line_1": "776 Hill Terrace",
+          "line_2": "Suite 102",
+          "city": "Omaha",
+          "state": "NE",
+          "zip": "68199",
+          "is_current_residential": true,
+          "is_current_mailing": true,
+          "created_at": "2025-12-03T05:30:58"
+        },
+        "mailing_address": {
+          "address_id": 253297,
+          "user_id": 2428284334,
+          "line_1": "776 Hill Terrace",
+          "line_2": "Suite 102",
+          "city": "Omaha",
+          "state": "NE",
+          "zip": "68199",
+          "is_current_residential": true,
+          "is_current_mailing": true,
+          "created_at": "2025-12-03T05:30:58"
+        }
+      },
+      "message": "Residential (Address ID: 253297): 776 Hill Terrace, Suite 102, Omaha, NE 68199\nMailing (Address ID: 253297): 776 Hill Terrace, Suite 102, Omaha, NE 68199",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "read_document",
+        "arguments": "{\"title\": \"Debit Card\", \"doc_type\": \"article\"}",
+        "call_id": "call_00_3xUQwARwEOeQT8Dln2LHcFLz"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "read_document",
+    "arguments": "{\"title\": \"Debit Card\", \"doc_type\": \"article\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "title": "Debit Card",
+        "type": "article",
+        "description": "",
+        "content": "# Understanding Debit Cards: Key Components and Management Practices\n\n## Introduction\n\nDebit cards allow customers to access their funds for daily transactions. As Bark Financial employees, we need a solid grasp of debit card basics, including the Bank Identification Number (BIN) and last digits, plus processes like reissuance and replacement. This article covers how these affect recurring payments and subscriptions, helping us guide customers and keep operations running smoothly.\n\n## What is a Debit Card?\n\nA debit card is a payment card issued by Bark Financial that lets cardholders make electronic transactions straight from their checking account. Unlike credit cards that offer a line of credit, debit cards pull funds right away from the account balance. This helps customers stay within their means.\n\nKey features of Bark Financial debit cards include:\n\n* EMV Chip and Magnetic Stripe: For secure in-person purchases.\n* Contactless Technology: For quick tap-to-pay.\n* PIN Authentication: Needed for ATM use and some point-of-sale transactions.\n* Overdraft Protection: Optional to avoid overdrawn accounts.\n\nOur debit cards are issued through Visa and work anywhere in the Visa network. At Bark Financial, we track usage for fraud detection, limits, and compliance with rules like the U.S. Electronic Funds Transfer Act (EFTA).\n\n## Bank Identification Number (BIN)\n\nThe BIN (or Issuer Identification Number) is the first six to eight digits of a debit card number. It's standardized under ISO/IEC 7812 and identifies the issuer, like Bark Financial.\n\n* Purpose: Routes transactions to the right network and checks card validity. It shows card type (debit or credit), country, and sometimes branch or product details.\n* Example: A card starting with \"429020\" might be a Visa debit from Bark Financial.\n* Internal Relevance: Our systems use BINs for fraud checks, merchant sorting, and compliance. We assign BINs to match our codes when issuing cards to prevent errors.\n\nKnowing BINs helps fix problems like declined transactions.\n\n## The Last Digits of a Card Number\n\nThe last four digits serve as a quick ID for verification and records. The full 16-digit PAN is protected under PCI DSS, but these digits are masked and safe for customer talks.\n\n* Usage: Customers use them to confirm transactions, report issues, or add to apps. Receipts show \"XXXX-XXXX-XXXX-1234\" for security.\n* Security Note: We don't send full PANs unencrypted. Last digits allow partial matches in service without full exposure.\n\nThis keeps things private and practical.\n\n## Difference Between Card Reissue and Replacement\n\nFor card updates due to expiration or damage, we use reissue or replacement. They differ in details handled and customer effects.\n\n### Card Reissue\n\n* Definition: New card with the same 16-digit number; only expiration and CVV change.\n* Common Scenarios:\n  * Expiration (every 3-5 years).\n  * Minor damage, no security issue.\n  * Feature upgrades (like contactless) without account changes.\n* Process: We create a new expiration (e.g., from 12/25 to 12/28) and CVV. Card mailed or picked up in-branch.\n* Customer Impact: Little disruption since number stays the same.\n* Expected Delivery Date: 5-7 business days\n\n### PIN changes\n\nPIN can be changed on the Bark App, at any ATM, or the account holder can request a new PIN to be delivered via regular mail (expected delivery date 7-10 business days).\n\n### Card Replacement\n\n* Definition: All new number, expiration, and CVV for a fresh start.\n* Common Scenarios:\n  * Lost or stolen.\n  * Fraud suspicion.\n  * Account resets (like mergers).\n* Process: Old card deactivated; new one issued. May include account holds for safety.\n* Customer Impact: Must update linked services, but boosts security.\n* Expected Delivery Date: 4-6 business days\n\n### Portability of Recurring Payments and Subscriptions Between Cards\n\nRecurring payments (e.g., streaming, gyms, bills) link to the card number. Transfer ease depends on reissue vs. replacement. Poor portability often leads to lower card use.\n\n* With Reissue: Number unchanged, so charges continue. Updated expiration/CVV often auto-sync via Visa Account Updater (VAU), reducing work.\n* With Replacement: New number breaks links. Customers update manually. Help by:\n  * Suggesting they list charges pre-replacement.\n  * Using history reviews to spot autos.\n  * Noting Visa's updater varies by merchant; for fraud, flag disputes as recurring to block unwanted transfers.\n\nBest Practices:\n\n* Warn customers of disruptions.\n\nThis cuts friction and avoids declines or interruptions.\n\n## Activating a Debit Card: Self-Serve Options\n\nNew cards need activation for security. We push self-serve to cut support volume. Guide customers with these:\n\n* Bark App:\n  1. Log in.\n  2. Hit \"Manage Cards\" in dashboard.\n  3. Find new card, click \"Activate.\"\n  4. Enter details like last four digits or CVV.\n  5. Submit for immediate use.\n\nNote: Remind to set strong PIN after and check early transactions.\n\n## Fraud Detection and Security Features\n\nCards have built-in protections. Frontline staff should know these for customer education and escalations.",
+        "lines_returned": "0-99",
+        "total_lines": 113,
+        "has_more": true
+      },
+      "message": "Title: Debit Card type:article\nDescription: \nLines 0-99 of 113 total\n# Understanding Debit Cards: Key Components and Management Practices\n\n## Introduction\n\nDebit cards allow customers to access their funds for daily transactions. As Bark Financial employees, we need a solid grasp of debit card basics, including the Bank Identification Number (BIN) and last digits, plus processes like reissuance and replacement. This article covers how these affect recurring payments and subscriptions, helping us guide customers and keep operations running smoothly.\n\n## What is a Debit Card?\n\nA debit card is a payment card issued by Bark Financial that lets cardholders make electronic transactions straight from their checking account. Unlike credit cards that offer a line of credit, debit cards pull funds right away from the account balance. This helps customers stay within their means.\n\nKey features of Bark Financial debit cards include:\n\n* EMV Chip and Magnetic Stripe: For secure in-person purchases.\n* Contactless Technology: For quick tap-to-pay.\n* PIN Authentication: Needed for ATM use and some point-of-sale transactions.\n* Overdraft Protection: Optional to avoid overdrawn accounts.\n\nOur debit cards are issued through Visa and work anywhere in the Visa network. At Bark Financial, we track usage for fraud detection, limits, and compliance with rules like the U.S. Electronic Funds Transfer Act (EFTA).\n\n## Bank Identification Number (BIN)\n\nThe BIN (or Issuer Identification Number) is the first six to eight digits of a debit card number. It's standardized under ISO/IEC 7812 and identifies the issuer, like Bark Financial.\n\n* Purpose: Routes transactions to the right network and checks card validity. It shows card type (debit or credit), country, and sometimes branch or product details.\n* Example: A card starting with \"429020\" might be a Visa debit from Bark Financial.\n* Internal Relevance: Our systems use BINs for fraud checks, merchant sorting, and compliance. We assign BINs to match our codes when issuing cards to prevent errors.\n\nKnowing BINs helps fix problems like declined transactions.\n\n## The Last Digits of a Card Number\n\nThe last four digits serve as a quick ID for verification and records. The full 16-digit PAN is protected under PCI DSS, but these digits are masked and safe for customer talks.\n\n* Usage: Customers use them to confirm transactions, report issues, or add to apps. Receipts show \"XXXX-XXXX-XXXX-1234\" for security.\n* Security Note: We don't send full PANs unencrypted. Last digits allow partial matches in service without full exposure.\n\nThis keeps things private and practical.\n\n## Difference Between Card Reissue and Replacement\n\nFor card updates due to expiration or damage, we use reissue or replacement. They differ in details handled and customer effects.\n\n### Card Reissue\n\n* Definition: New card with the same 16-digit number; only expiration and CVV change.\n* Common Scenarios:\n  * Expiration (every 3-5 years).\n  * Minor damage, no security issue.\n  * Feature upgrades (like contactless) without account changes.\n* Process: We create a new expiration (e.g., from 12/25 to 12/28) and CVV. Card mailed or picked up in-branch.\n* Customer Impact: Little disruption since number stays the same.\n* Expected Delivery Date: 5-7 business days\n\n### PIN changes\n\nPIN can be changed on the Bark App, at any ATM, or the account holder can request a new PIN to be delivered via regular mail (expected delivery date 7-10 business days).\n\n### Card Replacement\n\n* Definition: All new number, expiration, and CVV for a fresh start.\n* Common Scenarios:\n  * Lost or stolen.\n  * Fraud suspicion.\n  * Account resets (like mergers).\n* Process: Old card deactivated; new one issued. May include account holds for safety.\n* Customer Impact: Must update linked services, but boosts security.\n* Expected Delivery Date: 4-6 business days\n\n### Portability of Recurring Payments and Subscriptions Between Cards\n\nRecurring payments (e.g., streaming, gyms, bills) link to the card number. Transfer ease depends on reissue vs. replacement. Poor portability often leads to lower card use.\n\n* With Reissue: Number unchanged, so charges continue. Updated expiration/CVV often auto-sync via Visa Account Updater (VAU), reducing work.\n* With Replacement: New number breaks links. Customers update manually. Help by:\n  * Suggesting they list charges pre-replacement.\n  * Using history reviews to spot autos.\n  * Noting Visa's updater varies by merchant; for fraud, flag disputes as recurring to block unwanted transfers.\n\nBest Practices:\n\n* Warn customers of disruptions.\n\nThis cuts friction and avoids declines or interruptions.\n\n## Activating a Debit Card: Self-Serve Options\n\nNew cards need activation for security. We push self-serve to cut support volume. Guide customers with these:\n\n* Bark App:\n  1. Log in.\n  2. Hit \"Manage Cards\" in dashboard.\n  3. Find new card, click \"Activate.\"\n  4. Enter details like last four digits or CVV.\n  5. Submit for immediate use.\n\nNote: Remind to set strong PIN after and check early transactions.\n\n## Fraud Detection and Security Features\n\nCards have built-in protections. Frontline staff should know these for customer education and escalations.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Joe, thank you for verifying your identity. I can see your account and check the status of your replacement debit card.\n\nI can see that a replacement card (ending in 1735) was reissued on October 30th and shipped on November 3rd with a quoted delivery date of November 7th. The card status is currently \"pending activation,\" which means it hasn't been activated yet because you haven't received it. I also see that you reported the card as not received on November 8th.\n\nTo help you with this delivery issue, I need to confirm the delivery address on file. According to our records, the card was shipped to:\n**776 Hill Terrace, Suite 102, Omaha, NE 68199**\n\nIs this the correct address where you want the replacement card to be delivered?"
+  },
+  {
+    "type": "user_message",
+    "content": "Yes, that address is correct: 776 Hill Terrace, Suite 102, Omaha, NE 68199."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "search_knowledge",
+        "arguments": "{\"search_query\": \"not delivered card replacement\"}",
+        "call_id": "call_00_60AOaDTcqEmSVNm2cQ1Ne1h7"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_knowledge",
+    "arguments": "{\"search_query\": \"not delivered card replacement\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "query": "not delivered card replacement",
+        "results": [
+          {
+            "title": "Replace or Reissue Debit Card",
+            "type": "sop",
+            "description": "",
+            "match_index": 0,
+            "line_count": 179,
+            "score": 4.872206211090088
+          },
+          {
+            "title": "Change PIN",
+            "type": "sop",
+            "description": "",
+            "match_index": 1,
+            "line_count": 85,
+            "score": 3.5773074626922607
+          },
+          {
+            "title": "Debit Card",
+            "type": "article",
+            "description": "",
+            "match_index": 2,
+            "line_count": 113,
+            "score": 3.431431770324707
+          },
+          {
+            "title": "Debit Card Freeze",
+            "type": "sop",
+            "description": "",
+            "match_index": 3,
+            "line_count": 112,
+            "score": 2.510251045227051
+          },
+          {
+            "title": "Debit Card: Payment troubleshoot",
+            "type": "sop",
+            "description": "",
+            "match_index": 4,
+            "line_count": 136,
+            "score": 1.6750903129577637
+          },
+          {
+            "title": "Debit Card Unfreeze",
+            "type": "sop",
+            "description": "",
+            "match_index": 5,
+            "line_count": 51,
+            "score": 1.0039063692092896
+          },
+          {
+            "title": "Activate Just-Received Card",
+            "type": "sop",
+            "description": "",
+            "match_index": 6,
+            "line_count": 68,
+            "score": 0.9907577037811279
+          }
+        ],
+        "count": 7,
+        "offset": 0
+      },
+      "message": "Found 7 document(s) matching 'not delivered card replacement':\nTitle: Replace or Reissue Debit Card\n  Type: sop\n  Description: \n  Lines: 179\nTitle: Change PIN\n  Type: sop\n  Description: \n  Lines: 85\nTitle: Debit Card\n  Type: article\n  Description: \n  Lines: 113\nTitle: Debit Card Freeze\n  Type: sop\n  Description: \n  Lines: 112\nTitle: Debit Card: Payment troubleshoot\n  Type: sop\n  Description: \n  Lines: 136\nTitle: Debit Card Unfreeze\n  Type: sop\n  Description: \n  Lines: 51\nTitle: Activate Just-Received Card\n  Type: sop\n  Description: \n  Lines: 68",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "reissue_card",
+        "arguments": "{\"card_id\": 119986, \"reason\": \"not_delivered\", \"address_id\": 253297}",
+        "call_id": "call_00_2oK79iU3Q5jBMuk3XHkekYLF"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "reissue_card",
+    "arguments": "{\"card_id\": 119986, \"reason\": \"not_delivered\", \"address_id\": 253297}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "message": "Card reissued due to not_delivered. Same card number, new expiry and CVV.",
+        "old_card_id": 119986,
+        "new_card_id": 199621,
+        "new_card_number_masked": "************1735"
+      },
+      "message": "Card reissued successfully. New card ID: 199621\nCard number (same): ************1735\nStatus: pending_activation",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Joe, I understand you haven't received your replacement debit card that was shipped on November 3rd with a quoted delivery date of November 7th. Since you've already reported this as not delivered, I've processed a reissue of your card to the same address:\n\n**776 Hill Terrace, Suite 102, Omaha, NE 68199**\n\nYour new card (ending in 1735) has been reissued and will be shipped to you. You can expect delivery within **5-7 business days**. Once you receive the card, you'll need to activate it before use.\n\nPlease note:\n- Your previous card (ending in 1735) will be deactivated once you activate the new one\n- The card number remains the same, only the expiration date and CVV will change\n- You can activate the card through the Bark App when you receive it\n\nIs there anything else I can help you with regarding your card delivery?"
+  },
+  {
+    "type": "user_message",
+    "content": "Thank you so much for getting that reissued and confirming the timeline. I appreciate your help! Have a great day."
+  }
+]

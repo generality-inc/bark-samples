@@ -1,0 +1,169 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi, this is Joe Miller.
+
+🤖 ASSISTANT: How may I assist you today, Joe? To better help you, I'll need to verify your identity. Could you please provide your email address associated with your Bark account or your user ID?
+
+👤 USER: My email is joe.miller@protonmail.com. I’m checking on the status of my replacement debit card—I still haven’t received it.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "joe.miller@protonmail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Joe Miller
+      Email: joe.miller@protonmail.com
+      User ID: 2428284334
+      Date of Birth: 1992-02-20
+      SSN (masked): XXX-XX-7384
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 2428284334
+        Status: active
+        Cards: 2 card(s)
+          Card #1:
+            ID: 119985
+            Number: ************1735
+            Type: debit
+            Status: closed
+            Expiry: 04/2029
+          Card #2:
+            ID: 119986
+            Number: ************1735
+            Type: debit
+            Status: pending_activation
+            Expiry: 06/2030
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 2428284334}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: To proceed, I'll need to verify your identity using the one-time passcode (OTP) we just sent to your email or phone. Could you please enter the 6-digit code you received? Once verified, I'll check the status of your replacement card and provide next steps.
+
+👤 USER: The code is 744690.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 2428284334, "code": "744690"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id": 119986}
+    Success: True
+    Result:
+      Card details:
+        Card ID: 119986
+        Account Number: 2428284334
+        Card Type: debit
+        Status: pending_activation
+        Card Number: ************1735
+        CVV: 696
+        Expiry Month: 6
+        Expiry Year: 2030
+        Expiry Date: 2030-06-01
+        Cardholder Name: JOE MILLER
+        Issued Date: 2025-10-30
+        Reissue Group ID: b6ac6372-b55d-4923-9a88-22c27dfd5604
+        Version: 2
+        Previous Card ID: 119985
+        Closed At: -
+      
+      Card lifecycle events (4 total):
+        Event #1:
+          event_id: 343393
+          event_type: REPORTED_NOT_RECEIVED
+          event_time: 2025-11-08T10:53:57
+          actor: user
+          metadata:
+        Event #2:
+          event_id: 343392
+          event_type: SHIPPED
+          event_time: 2025-11-03T10:22:45
+          actor: system
+          metadata:
+            address_id: 253297
+            quoted_delivery_date: 2025-11-07
+        Event #3:
+          event_id: 343391
+          event_type: ISSUED
+          event_time: 2025-10-30T14:31:21
+          actor: system
+          metadata:
+        Event #4:
+          event_id: 343390
+          event_type: REISSUED_FROM
+          event_time: 2025-10-30T13:17:21
+          actor: system
+          metadata:
+            old_card_id: 119985
+            reason: damaged
+
+🤖 ASSISTANT: The replacement card (ending in 1735) was shipped on November 3rd with a quoted delivery date of November 7th. Since today is November 10th, it appears the card is overdue. 
+
+Would you like me to:
+1. Check the shipping address on file for potential issues?
+2. Initiate a reissue for a new card?
+3. Provide a tracking number if available?
+
+Let me know how you'd like to proceed!
+
+👤 USER: Please check the shipping address on file, and if everything looks correct, go ahead and reissue a new card.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_user_addresses:
+    Args: {}
+    Success: True
+    Result:
+      Residential (Address ID: 253297): 776 Hill Terrace, Suite 102, Omaha, NE 68199
+      Mailing (Address ID: 253297): 776 Hill Terrace, Suite 102, Omaha, NE 68199
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • reissue_card:
+    Args: {"card_id": 119986, "reason": "not_delivered", "address_id": 253297}
+    Success: True
+    Result:
+      Card reissued successfully. New card ID: 199621
+      Card number (same): ************1735
+      Status: pending_activation
+
+🤖 ASSISTANT: Your replacement card (ending in 1735) has been successfully reissued and is now in the shipping process with the same address on file: **776 Hill Terrace, Suite 102, Omaha, NE 68199**. The new card (ID: 199621) remains in *pending_activation* status until you receive and activate it. 
+
+Would you like me to provide the tracking number for this shipment, or is there anything else I can assist you with?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thanks for reissuing the card and confirming the address. No need for the tracking—appreciate your help!

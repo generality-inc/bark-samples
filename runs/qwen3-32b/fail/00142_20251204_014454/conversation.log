@@ -1,0 +1,114 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi there—this is Kimberly Schroeder.
+
+🤖 ASSISTANT: You're welcome, Kimberly! How may I assist you today?
+
+👤 USER: I need to request a replacement debit card, please.
+
+🤖 ASSISTANT: To assist with your replacement debit card request, I'll need to verify your identity. Could you please provide the email address associated with your Bark account? This will help me locate your account details and proceed with the necessary security steps.
+
+👤 USER: Sure—it's kimberly.schroeder@mail.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "kimberly.schroeder@mail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Kimberly Schroeder
+      Email: kimberly.schroeder@mail.com
+      User ID: 6045640991
+      Date of Birth: 1983-05-10
+      SSN (masked): XXX-XX-5903
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 6045640991
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 101774
+            Number: ************8304
+            Type: debit
+            Status: active
+            Expiry: 10/2027
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 6045640991}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: Could you please enter the one-time passcode (OTP) sent to your email to authenticate your session? Once verified, I’ll help you initiate the replacement process.
+
+👤 USER: 488020
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 6045640991, "code": "488020"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: You're all set, Kimberly. To proceed with your replacement debit card, could you please specify the reason for the replacement? The options are: **expired**, **lost**, **stolen**, **compromised**, **not_working**, **damaged**, or **not_delivered**. This helps us ensure the correct process is followed. 
+
+Also, confirm if you'd like the new card shipped to your current residential address, mailing address, or a different address (if so, we’ll need to update it first).
+
+👤 USER: Reason: compromised.
+
+Please ship the replacement to my mailing address:
+519 Madison Way, Apt 4, Las Vegas, NV 89162.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_user_addresses:
+    Args: {}
+    Success: True
+    Result:
+      Residential (Address ID: 289650): 519 Madison Way, Apt 4, Las Vegas, NV 89162
+      Mailing (Address ID: 289650): 519 Madison Way, Apt 4, Las Vegas, NV 89162
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • replace_card:
+    Args: {"card_id": 101774, "reason": "compromised", "address_id": 289650}
+    Success: True
+    Result:
+      Card replaced successfully. New card ID: 199621
+      New card number: ************1540
+      Old card 101774 has been closed.
+
+🤖 ASSISTANT: Your compromised card has been successfully replaced, Kimberly. Here are the details:
+
+- **New Card Number**: ************1540  
+- **Shipping Address**: 519 Madison Way, Apt 4, Las Vegas, NV 89162 (Mailing Address)  
+- **Old Card Status**: Card #101774 is now closed and will no longer work.  
+
+The new card will be shipped shortly. Once you receive it, you’ll need to activate it using the Bark App. If you encounter any issues or need further assistance, let me know! Would you like guidance on activating the new card once it arrives?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thank you! That covers everything—no guidance needed. Appreciate your help.

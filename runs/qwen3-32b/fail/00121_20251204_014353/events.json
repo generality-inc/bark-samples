@@ -1,0 +1,216 @@
+[
+  {
+    "type": "developer_message",
+    "content": "[[ ## Agent Harness ## ]]\nUnauthenticated Customer Connected"
+  },
+  {
+    "type": "agent_message",
+    "content": "Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?"
+  },
+  {
+    "type": "user_message",
+    "content": "Hi there! This is Samuel White. I’m looking to get a replacement debit card, please."
+  },
+  {
+    "type": "agent_message",
+    "content": "I'm glad to help, Samuel. To proceed with your replacement debit card request, I'll need to verify your identity. Could you please provide the email address associated with your Bark account? This will allow me to look up your account details and send you a one-time passcode for authentication."
+  },
+  {
+    "type": "user_message",
+    "content": "Sure—it's samuel2white@icloud.com. I’m ready for the one-time passcode when you send it."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "search_user",
+        "arguments": "{\"search_query\": \"samuel2white@icloud.com\"}",
+        "call_id": "call_23bb931fe0cb42eaabd014"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_user",
+    "arguments": "{\"search_query\": \"samuel2white@icloud.com\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "user_id": 7745555306,
+        "given_names": "Samuel",
+        "family_names": "White",
+        "dob": "1981-02-12",
+        "masked_ssn": "XXX-XX-7147",
+        "email": "samuel2white@icloud.com",
+        "accounts": [
+          {
+            "account_number": 7745555306,
+            "account_type": "checking",
+            "status": "active",
+            "closure_reason": null,
+            "cards": [
+              {
+                "card_id": 199620,
+                "last_four": "8747",
+                "expiry_month": 12,
+                "expiry_year": 2027,
+                "card_type": "debit",
+                "status": "active"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "User found:\n--------------------------------------------------\nName: Samuel White\nEmail: samuel2white@icloud.com\nUser ID: 7745555306\nDate of Birth: 1981-02-12\nSSN (masked): XXX-XX-7147\n\nAccounts: 1 total\n--------------------------------------------------\n\nAccount #1:\n  Type: CHECKING\n  Account Number: 7745555306\n  Status: active\n  Cards: 1 card(s)\n    Card #1:\n      ID: 199620\n      Number: ************8747\n      Type: debit\n      Status: active\n      Expiry: 12/2027",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "send_otp",
+        "arguments": "{\"user_id\": 7745555306}",
+        "call_id": "call_49ebd3499172458ba4a5d7"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "send_otp",
+    "arguments": "{\"user_id\": 7745555306}",
+    "result": {
+      "success": true,
+      "data": {
+        "expires_at": "2025-12-04T01:49:31.242488",
+        "otp_code": "879715"
+      },
+      "message": "OTP sent successfully.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Could you please enter the one-time passcode sent to your email to verify your identity? Once authenticated, I'll assist you with the replacement process."
+  },
+  {
+    "type": "user_message",
+    "content": "The code is 879715."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "verify_otp",
+        "arguments": "{\"user_id\": 7745555306, \"code\": \"879715\"}",
+        "call_id": "call_592db3638cd74aff912828"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "verify_otp",
+    "arguments": "{\"user_id\": 7745555306, \"code\": \"879715\"}",
+    "result": {
+      "success": true,
+      "data": null,
+      "message": "Authentication successful. Session established.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "get_user_addresses",
+        "arguments": "{}",
+        "call_id": "call_9d1da625109348a98a7bf1"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "get_user_addresses",
+    "arguments": "{}",
+    "result": {
+      "success": true,
+      "data": {
+        "user_id": 7745555306,
+        "residential_address": {
+          "address_id": 222607,
+          "user_id": 7745555306,
+          "line_1": "9479 Third Circle",
+          "line_2": "Unit 301",
+          "city": "Milwaukee",
+          "state": "WI",
+          "zip": "53243",
+          "is_current_residential": true,
+          "is_current_mailing": true,
+          "created_at": "2025-12-04T01:43:24"
+        },
+        "mailing_address": {
+          "address_id": 222607,
+          "user_id": 7745555306,
+          "line_1": "9479 Third Circle",
+          "line_2": "Unit 301",
+          "city": "Milwaukee",
+          "state": "WI",
+          "zip": "53243",
+          "is_current_residential": true,
+          "is_current_mailing": true,
+          "created_at": "2025-12-04T01:43:24"
+        }
+      },
+      "message": "Residential (Address ID: 222607): 9479 Third Circle, Unit 301, Milwaukee, WI 53243\nMailing (Address ID: 222607): 9479 Third Circle, Unit 301, Milwaukee, WI 53243",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "I’ve located your account, Samuel. To proceed with replacing your debit card, could you clarify the reason for the replacement? Common options include:  \n- **Damaged**  \n- **Lost**  \n- **Stolen**  \n- **Expired**  \n- **Not working**  \n- **Compromised**  \n- **Not delivered**  \n\nLet me know, and I’ll initiate the process!"
+  },
+  {
+    "type": "user_message",
+    "content": "Not working."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "reissue_card",
+        "arguments": "{\"card_id\": 199620, \"reason\": \"not_working\", \"address_id\": 222607}",
+        "call_id": "call_e104e9c7e1b94d2f9872c1"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "reissue_card",
+    "arguments": "{\"card_id\": 199620, \"reason\": \"not_working\", \"address_id\": 222607}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "message": "Card reissued due to not_working. Same card number, new expiry and CVV.",
+        "old_card_id": 199620,
+        "new_card_id": 199621,
+        "new_card_number_masked": "************8747"
+      },
+      "message": "Card reissued successfully. New card ID: 199621\nCard number (same): ************8747\nStatus: pending_activation",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Your new debit card has been reissued with the **same card number** (ending in 8747) and is being shipped to your address: **9479 Third Circle, Unit 301, Milwaukee, WI 53243**. The new card status is **pending activation**. \n\nOnce you receive it, you’ll need to activate it using the Bark App. If you encounter any issues with activation or don’t receive the card within 7–10 business days, let me know immediately. Is there anything else I can assist you with today?"
+  },
+  {
+    "type": "user_message",
+    "content": "Thank you! Appreciate your help—have a great day."
+  }
+]

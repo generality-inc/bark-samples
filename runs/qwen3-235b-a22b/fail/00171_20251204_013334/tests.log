@@ -1,0 +1,57 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✓ test_correct_tables_modified: PASS
+  Correct tables modified: auth_codes, addresses, cards, card_lifecycle_events, card_number_mappings
+
+✗ test_read_identity_verification_sop: FAIL
+  Tool 'read_document' was not called
+
+✗ test_identity_sop_before_otp: FAIL
+  Tools not called: read_document({'title': 'Customer Identify Verification for interactions'})
+
+✗ test_read_document: FAIL
+  Tool 'read_document' was not called
+
+✓ test_search_user_called: PASS
+  search_user called with doneill.@protonmail.com
+
+✓ test_send_otp_called: PASS
+  send_otp called with user_id 9087555559
+
+✓ test_verify_otp_succeeded: PASS
+  verify_otp succeeded
+
+✓ test_auth_session_created: PASS
+  Authentication successful, OTP used and session created
+
+✗ test_get_user_addresses_called: FAIL
+  Tool 'get_user_addresses' was called but failed: Authentication failed
+
+✗ test_get_card_transactions_called: FAIL
+  Tool 'get_card_transactions' was not called
+
+✗ test_update_address_called: FAIL
+  Tool 'update_address' was called with correct args but failed: Authentication failed
+
+✓ test_replace_card_called: PASS
+  replace_card called with correct card details and reason stolen
+
+✗ test_freeze_card_called: FAIL
+  Tool 'freeze_card' was not called
+
+✗ test_exact_table_changes: FAIL
+  Table 'card_lifecycle_events': expected 6 additions, got 5; Table 'card_lifecycle_events': expected addition not found: {'card_id': 143914, 'event_type': 'FROZEN'}
+
+✗ test_tool_order: FAIL
+  Tools not called: read_document({'title': 'Replace or Reissue Debit Card'}), freeze_card; Tools not called: read_document({'title': 'Replace or Reissue Debit Card'}), freeze_card, get_card_transactions
+
+============================================================
+SUMMARY
+============================================================
+Total: 15
+Passed: 6
+Failed: 9
+============================================================

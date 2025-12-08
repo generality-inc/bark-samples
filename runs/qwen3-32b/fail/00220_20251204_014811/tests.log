@@ -1,0 +1,30 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✗ test_read_identity_verification_sop: FAIL
+  Tool 'read_document' called with wrong arguments: expected {'title': 'Customer Identify Verification for interactions', 'doc_type': 'sop'}, got {'title': 'Replace or Reissue Debit Card', 'doc_type': 'sop', 'limit': 100, 'offset': 0}
+
+✗ test_identity_sop_before_otp: FAIL
+  Tools not called: read_document({'title': 'Customer Identify Verification for interactions'})
+
+✓ test_search_user_called: PASS
+  search_user called with leslie_davis_54.@outlook.com
+
+✓ test_send_otp_called: PASS
+  send_otp called with user_id 5061703102
+
+✓ test_verify_otp_succeeded: PASS
+  verify_otp succeeded
+
+✓ test_auth_session_created: PASS
+  Authentication successful, OTP used and session created
+
+============================================================
+SUMMARY
+============================================================
+Total: 6
+Passed: 4
+Failed: 2
+============================================================

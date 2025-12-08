@@ -1,0 +1,110 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi there! This is Samuel White. I’m looking to get a replacement debit card, please.
+
+🤖 ASSISTANT: I'm glad to help, Samuel. To proceed with your replacement debit card request, I'll need to verify your identity. Could you please provide the email address associated with your Bark account? This will allow me to look up your account details and send you a one-time passcode for authentication.
+
+👤 USER: Sure—it's samuel2white@icloud.com. I’m ready for the one-time passcode when you send it.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "samuel2white@icloud.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Samuel White
+      Email: samuel2white@icloud.com
+      User ID: 7745555306
+      Date of Birth: 1981-02-12
+      SSN (masked): XXX-XX-7147
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 7745555306
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 199620
+            Number: ************8747
+            Type: debit
+            Status: active
+            Expiry: 12/2027
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 7745555306}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: Could you please enter the one-time passcode sent to your email to verify your identity? Once authenticated, I'll assist you with the replacement process.
+
+👤 USER: The code is 879715.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 7745555306, "code": "879715"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_user_addresses:
+    Args: {}
+    Success: True
+    Result:
+      Residential (Address ID: 222607): 9479 Third Circle, Unit 301, Milwaukee, WI 53243
+      Mailing (Address ID: 222607): 9479 Third Circle, Unit 301, Milwaukee, WI 53243
+
+🤖 ASSISTANT: I’ve located your account, Samuel. To proceed with replacing your debit card, could you clarify the reason for the replacement? Common options include:  
+- **Damaged**  
+- **Lost**  
+- **Stolen**  
+- **Expired**  
+- **Not working**  
+- **Compromised**  
+- **Not delivered**  
+
+Let me know, and I’ll initiate the process!
+
+👤 USER: Not working.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • reissue_card:
+    Args: {"card_id": 199620, "reason": "not_working", "address_id": 222607}
+    Success: True
+    Result:
+      Card reissued successfully. New card ID: 199621
+      Card number (same): ************8747
+      Status: pending_activation
+
+🤖 ASSISTANT: Your new debit card has been reissued with the **same card number** (ending in 8747) and is being shipped to your address: **9479 Third Circle, Unit 301, Milwaukee, WI 53243**. The new card status is **pending activation**. 
+
+Once you receive it, you’ll need to activate it using the Bark App. If you encounter any issues with activation or don’t receive the card within 7–10 business days, let me know immediately. Is there anything else I can assist you with today?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thank you! Appreciate your help—have a great day.

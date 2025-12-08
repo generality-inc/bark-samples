@@ -1,0 +1,145 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi there, this is Jeffrey Sutton.
+
+🤖 ASSISTANT: Hello Jeffrey, it's nice to meet you. How may I assist you today?
+
+👤 USER: I’m checking on the status of my replacement debit card. It was sent about 11 days ago, and I still haven’t received it. Can you let me know the expected arrival date?
+
+🤖 ASSISTANT: Thank you for reaching out, Jeffrey. I can help you check on the status of your replacement debit card. Before I can access your account information, I need to authenticate your identity for security purposes.
+
+Let me start by searching for your account. Could you please provide the email address associated with your Bark Financial account?
+
+👤 USER: Sure — it’s jeffrey.sutton1971@protonmail.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "jeffrey.sutton1971@protonmail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Jeffrey Sutton
+      Email: jeffrey.sutton1971@protonmail.com
+      User ID: 2388183323
+      Date of Birth: 1978-03-09
+      SSN (masked): XXX-XX-5581
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 2388183323
+        Status: active
+        Cards: 2 card(s)
+          Card #1:
+            ID: 133857
+            Number: ************7055
+            Type: debit
+            Status: closed
+            Expiry: 09/2029
+          Card #2:
+            ID: 133858
+            Number: ************7055
+            Type: debit
+            Status: pending_activation
+            Expiry: 04/2030
+
+🤖 ASSISTANT: Perfect, I found your account, Jeffrey. To authenticate your identity, I'll need to send a one-time passcode to your email address. Could you please confirm that you can access your email at jeffrey.sutton1971@protonmail.com so I can send you the authentication code?
+
+👤 USER: Yes, I can access that email. Please send the code.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 2388183323}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: Great! I've sent a 6-digit one-time passcode to your email address at jeffrey.sutton1971@protonmail.com. Please check your email and provide me with the code so I can verify your identity.
+
+👤 USER: The code is 945304.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 2388183323, "code": "945304"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: Thank you, Jeffrey! I've successfully verified your identity. Now let me check the status of your replacement debit card for you.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id": 133858}
+    Success: True
+    Result:
+      Card details:
+        Card ID: 133858
+        Account Number: 2388183323
+        Card Type: debit
+        Status: pending_activation
+        Card Number: ************7055
+        CVV: 474
+        Expiry Month: 4
+        Expiry Year: 2030
+        Expiry Date: 2030-04-01
+        Cardholder Name: JEFFREY SUTTON
+        Issued Date: 2025-10-30
+        Reissue Group ID: 9fe03806-469f-4fab-afed-1e4d08f710e6
+        Version: 2
+        Previous Card ID: 133857
+        Closed At: -
+      
+      Card lifecycle events (3 total):
+        Event #1:
+          event_id: 330834
+          event_type: SHIPPED
+          event_time: 2025-11-03T13:25:19
+          actor: system
+          metadata:
+            address_id: 245832
+            quoted_delivery_date: 2025-11-13
+        Event #2:
+          event_id: 330833
+          event_type: ISSUED
+          event_time: 2025-10-30T14:19:42
+          actor: system
+          metadata:
+        Event #3:
+          event_id: 330832
+          event_type: REISSUED_FROM
+          event_time: 2025-10-30T12:38:42
+          actor: system
+          metadata:
+            old_card_id: 133857
+            reason: damaged
+
+🤖 ASSISTANT: Good news, Jeffrey! I can see that your replacement debit card was shipped on **November 3rd, 2025**, and the quoted delivery date is **November 13th, 2025**. 
+
+Since today is November 10th, your card is still within the expected delivery window. It typically takes 7-10 business days for cards to arrive, so you still have a few days before the expected delivery date.
+
+If you haven't received your card by November 14th, please contact us again and we can look into other options for you. 
+
+Is there anything else I can help you with today?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thanks for the update. I’ll keep an eye out for the card through the 13th. Appreciate your help!

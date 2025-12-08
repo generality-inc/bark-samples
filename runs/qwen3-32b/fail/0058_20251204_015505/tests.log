@@ -1,0 +1,36 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✗ test_correct_tables_modified: FAIL
+  Missing tables: ['auth_codes']
+
+✗ test_read_identity_verification_sop: FAIL
+  Tool 'read_document' was not called
+
+✗ test_identity_sop_before_otp: FAIL
+  Tools not called: read_document({'title': 'Customer Identify Verification for interactions'}), send_otp
+
+✓ test_search_user_called: PASS
+  search_user called with bobby.sanchez@hotmail.com
+
+✗ test_send_otp_called: FAIL
+  Tool 'send_otp' was not called
+
+✗ test_verify_otp_succeeded: FAIL
+  Tool 'verify_otp' call #0 not found
+
+✗ test_auth_session_created: FAIL
+  Table 'auth_codes' not found in db_diff
+
+✗ test_read_document: FAIL
+  Tool 'read_document' was not called
+
+============================================================
+SUMMARY
+============================================================
+Total: 8
+Passed: 1
+Failed: 7
+============================================================

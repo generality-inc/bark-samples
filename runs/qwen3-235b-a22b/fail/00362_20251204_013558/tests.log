@@ -1,0 +1,57 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✓ test_correct_tables_modified: PASS
+  Correct tables modified: auth_codes, addresses, cards, card_lifecycle_events, card_number_mappings
+
+✗ test_read_identity_verification_sop: FAIL
+  Tool 'read_document' was not called
+
+✗ test_identity_sop_before_otp: FAIL
+  Tools not called: read_document({'title': 'Customer Identify Verification for interactions'})
+
+✗ test_read_document: FAIL
+  Tool 'read_document' was not called
+
+✗ test_read_document: FAIL
+  Tool 'read_document' was not called
+
+✓ test_search_user_called: PASS
+  search_user called with jeremiah.hart@outlook.com
+
+✓ test_send_otp_called: PASS
+  send_otp called with user_id 6755889269
+
+✓ test_verify_otp_succeeded: PASS
+  verify_otp succeeded
+
+✓ test_auth_session_created: PASS
+  Authentication successful, OTP used and session created
+
+✓ test_get_user_addresses_called: PASS
+  get_user_addresses was called
+
+✗ test_get_card_transactions_called: FAIL
+  Tool 'get_card_transactions' was not called
+
+✗ test_update_address_called: FAIL
+  Tool 'update_address' called with wrong arguments: expected {'address_type': 'both'}, got {'address_type': 'residential', 'line_1': '9939 West Drive', 'line_2': 'Suite 1', 'city': 'New Orleans', 'state': 'LA', 'zip_code': '70174'}
+
+✗ test_reissue_card_called: FAIL
+  Tool 'reissue_card' was not called
+
+✗ test_exact_table_changes: FAIL
+  Table 'addresses': expected addition not found: {'user_id': 6755889269, 'is_current_residential': True, 'is_current_mailing': True}; Table 'addresses': expected update not found: {'changes': {'is_current_residential': (True, False), 'is_current_mailing': (True, False)}}; Table 'card_lifecycle_events': expected addition not found: {'card_id': 183314, 'event_type': 'REISSUED_TO'}; Table 'card_lifecycle_events': expected addition not found: {'event_type': 'REISSUED_FROM'}
+
+✗ test_tool_order: FAIL
+  Tools not called: read_document({'title': 'Debit Card: Payment troubleshoot'}), get_card_transactions, read_document({'title': 'Replace or Reissue Debit Card'}), reissue_card
+
+============================================================
+SUMMARY
+============================================================
+Total: 15
+Passed: 6
+Failed: 9
+============================================================

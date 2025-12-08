@@ -1,0 +1,312 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi, I’m Sandra Petty.
+
+🤖 ASSISTANT: Thank you, Sandra. How may I assist you today?
+
+👤 USER: I need to replace my debit card—it got lost. Can you help me get a new one?
+
+🤖 ASSISTANT: I can absolutely help you with that, Sandra. Before we proceed with replacing your lost debit card, I need to verify your identity for security purposes.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_knowledge:
+    Args: {"search_query": "Customer Identity Verification for Chat Interactions"}
+    Success: True
+    Result:
+      Found 7 document(s) matching 'Customer Identity Verification for Chat Interactions':
+      Title: Customer Identify Verification for interactions
+        Type: sop
+        Description: 
+        Lines: 118
+      Title: Checks
+        Type: article
+        Description: 
+        Lines: 73
+      Title: Debit Card: Payment troubleshoot
+        Type: sop
+        Description: 
+        Lines: 136
+      Title: Debit Card
+        Type: article
+        Description: 
+        Lines: 113
+      Title: Activate Just-Received Card
+        Type: sop
+        Description: 
+        Lines: 68
+      Title: Debit Card Unfreeze
+        Type: sop
+        Description: 
+        Lines: 51
+      Title: Debit Card Freeze
+        Type: sop
+        Description: 
+        Lines: 112
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title": "Customer Identify Verification for interactions", "doc_type": "sop"}
+    Success: True
+    Result:
+      Title: Customer Identify Verification for interactions type:sop
+      Description: 
+      Lines 0-99 of 118 total
+      # Step 1: Search for the User (Action)
+      
+      **Description:**
+      Search for the User’s account using their account number or email.
+      
+      **Script:**
+      Could I please have your account number or the email address associated with your Bark account?
+      
+      **Options:**
+      - **Account Found**: go to step 2
+      - **No Account Found**: go to step 3
+      
+      # Step 2: Verify Personal Details (Action)
+      
+      **Description:**
+      First, verify that the User’s previously provided given names and family names match the values on the found record. Next, validate the User’s birthday and the last four digits of their Social Security number. Allow up to three attempts for the User to try again in case a mistake is made.
+      
+      **Script:**
+      “Can you please confirm your birth date and the last four digits of your Social Security number?”
+      
+      **Options:**
+      - **Record Matches User’s Stated Personal Details**: go to step 9
+      - **At Least One of Full Name, Date of Birth, or SSN Does Not Match**: go to step 5
+      
+      # Step 3: Validate the Search Query (Action)
+      
+      **Description:**
+      Ask the User to validate the email or account number you searched for.
+      
+      **Script:**
+      I’m having difficulty locating your profile. Can you please confirm that the email/account number is correct?
+      
+      **Options:**
+      - **User Confirms That Current Email/Account Number Is Correct**: go to step 5
+      - **User Provides a New Email or Account Number **: go to ID (no information)
+      
+      # Step 5: Profile Not Found (Solution)
+      
+      **Description:**
+      Explain to the User that you are not able to validate the account and cannot continue this conversation regarding any account-related matters.
+      
+      **Script:**
+      Please use this specific statement with the User: “We are not able at this time to validate your credentials. For the safety of your account, we are not able to discuss further account-related information.”
+      
+      # Step 9: Two Factor Authentication (Action)
+      
+      **Description:**
+      Send a 6 digit two-factor authentication code to the User’s email, and ask them to provide it to verify their identity. If the User indicates that they did not receive the code, instruct them to wait a couple of minutes. The agent may resend the code one more time if the User still does not receive it. If the User provides a code and it fails, read the code back to the User and ask them to validate it.
+      
+      **Script:**
+      “I need to verify that I’m speaking with the User before we can proceed. I am sending a two-factor authentication code…”
+      
+      **Options:**
+      - **Two-Factor Authentication Succeeds**: go to step 10
+      - **Two-Factor Authentication Fails**: go to step 11
+      
+      # Step 10: Accounts in Question and Status (Action)
+      
+      **Description:**
+      Ask the User which account(s) they need assistance with. Verify that its status is not closed. If the User has both closed and open accounts, do not mention the closed accounts; focus only on the account the User initially inquired about.
+      
+      **Options:**
+      - **User’s Account(s) Found and Status Is Not Closed**: go to step 12
+      - **Account in Question Is Closed**: go to step 14
+      - **Account in Question Cannot Be Found**: go to step 13
+      
+      # Step 11: 2FA Failure (Solution)
+      
+      **Description:**
+      Explain to the User that you cannot continue with the request without authentication and suggest that they call back later.
+      
+      **Script:**
+      “We are not able at this time to authenticate your identity. For the safety of your account, we invite you to try again later.”
+      
+      # Step 12: User Successfully Authenticated (Solution)
+      
+      **Description:**
+      The User is successfully authenticated. The agent may continue assisting with their original request.
+      
+      # Step 13: Account Not Found (Solution)
+      
+      **Description:**
+      If an account cannot be found, the communication must be interrupted unless the inquiry is solely about basic, publicly available information regarding the bank and its commercial offerings.
+      
+      # Step 14: Account is Closed (Action)
+      
+      **Description:**
+      The agent needs to identify the reason for closure. The important distinctions to be found in bank-core are whether the account is closed due to: the User’s request, zero balance policy, or any other reason including fraud and compliance.
+      
+      **Options:**
+      - **User Request**: go to step 15
+      - **Zero Balance Policy**: go to step 18
+      - **Other Reasons**: go to step 17
+      
+      # Step 15: User Request (Solution)
+      
+      **Description:**
+      Confirm that the account was closed per the User’s request. No further discussion about the account can continue.
+      
+      **Script:**
+
+🤖 ASSISTANT: To help you with your lost debit card, I need to first verify your identity for security purposes.
+
+Could you please provide me with the email address or account number associated with your Bark account?
+
+👤 USER: Sure—my email is sandra_petty@outlook.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "sandra_petty@outlook.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Sandra Petty
+      Email: sandra_petty@outlook.com
+      User ID: 2219303098
+      Date of Birth: 1997-10-05
+      SSN (masked): XXX-XX-7188
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 2219303098
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 107436
+            Number: ************6487
+            Type: debit
+            Status: active
+            Expiry: 02/2027
+
+🤖 ASSISTANT: Thank you. Now, to complete the identity verification, can you please confirm your birth date and the last four digits of your Social Security number?
+
+👤 USER: My date of birth is October 5, 1997, and the last four of my SSN are 7188.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 2219303098}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: Thank you. Now I need to verify your identity using two-factor authentication. I've sent a 6-digit code to your email. Please check your email and provide me with that code.
+
+If you don't see it right away, please wait a couple of minutes as it may take some time to arrive. If you still don't receive it, let me know and I can resend it once more.
+
+👤 USER: The code is 224383.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 2219303098, "code": "224383"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: Perfect! Your identity has been successfully verified. Now let's help you with your lost debit card.
+
+I can see you have an active debit card ending in 6487 on your account. Since your card was lost, I can replace it with a new card number for security purposes. 
+
+Before I proceed with the replacement, let me check your current address to confirm where the new card should be shipped.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_user_addresses:
+    Args: {}
+    Success: True
+    Result:
+      Residential (Address ID: 291951): 2801 Park Lane, Suite 2, Wichita, KS 67298
+      Mailing (Address ID: 291951): 2801 Park Lane, Suite 2, Wichita, KS 67298
+
+🤖 ASSISTANT: I can see your current address is:
+
+2801 Park Lane, Suite 2  
+Wichita, KS 67298
+
+Is this where you'd like your new debit card shipped?
+
+👤 USER: No—that’s not correct. Please ship it to:
+
+2681 Monroe Way, Suite 102
+Louisville, KY 40271
+
+This is my new residential and mailing address. Let me know what you need from me to update it.
+
+🤖 ASSISTANT: I can help you update your address and then ship your replacement card to the new address. Let me update both your residential and mailing addresses now.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • update_address:
+    Args: {"address_type": "both", "line_1": "2681 Monroe Way, Suite 102", "line_2": "", "city": "Louisville", "state": "KY", "zip_code": "40271"}
+    Success: True
+    Result:
+      Both address updated successfully. Address ID: 299421
+
+🤖 ASSISTANT: Perfect! Your address has been successfully updated to:
+
+2681 Monroe Way, Suite 102  
+Louisville, KY 40271
+
+Now I'll proceed to replace your lost debit card with a new card number for security, and ship it to your updated address.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • replace_card:
+    Args: {"card_id": 107436, "reason": "lost", "address_id": 299421}
+    Success: True
+    Result:
+      Card replaced successfully. New card ID: 199621
+      New card number: ************8834
+      Old card 107436 has been closed.
+
+🤖 ASSISTANT: Excellent! Your replacement debit card has been successfully ordered.
+
+Here are the details:
+
+**New Card:**
+- Card Number: Ending in 8834
+- Your old card ending in 6487 has been closed for security
+
+**Shipping Address:**
+2681 Monroe Way, Suite 102  
+Louisville, KY 40271
+
+Your new card will arrive at your updated address within 7-10 business days. Once you receive it, you'll need to activate it using the last 4 digits of the card number, expiry date, and CVV.
+
+Is there anything else I can help you with today?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Perfect, thanks for your help! That’s all I needed today.

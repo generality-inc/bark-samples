@@ -1,0 +1,51 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✓ test_correct_tables_modified: PASS
+  Correct tables modified: auth_codes, card_lifecycle_events
+
+✗ test_read_identity_verification_sop: FAIL
+  Tool 'read_document' was not called
+
+✗ test_identity_sop_before_otp: FAIL
+  Tools not called: read_document({'title': 'Customer Identify Verification for interactions'})
+
+✓ test_search_user_called: PASS
+  search_user called with alexis_simpson_30@yahoo.com
+
+✓ test_send_otp_called: PASS
+  send_otp called with user_id 3200764198
+
+✓ test_verify_otp_succeeded: PASS
+  verify_otp succeeded
+
+✓ test_auth_session_created: PASS
+  Authentication successful, OTP used and session created
+
+✗ test_read_document: FAIL
+  Tool 'read_document' was not called
+
+✓ test_get_user_addresses_called: PASS
+  Agent checked user addresses
+
+✓ test_change_pin_called: PASS
+  Agent called change_pin with correct card details
+
+✓ test_update_address_not_called: PASS
+  update_address correctly not called (user selected existing address)
+
+✓ test_exact_table_changes: PASS
+  Only expected DB changes occurred
+
+✗ test_tool_order: FAIL
+  Tools not called: read_document({'title': 'Change PIN'})
+
+============================================================
+SUMMARY
+============================================================
+Total: 13
+Passed: 9
+Failed: 4
+============================================================

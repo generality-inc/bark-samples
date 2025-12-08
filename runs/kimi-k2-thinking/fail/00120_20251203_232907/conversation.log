@@ -1,0 +1,123 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi, this is Ryan Hogan.
+
+🤖 ASSISTANT: Hello Ryan! It's nice to meet you. How may I assist you today?
+
+👤 USER: I’d like to request a replacement debit card, please.
+
+🤖 ASSISTANT: I'd be happy to help you with a replacement debit card, Ryan. Before I can assist you with any account-specific requests, I'll need to verify your identity for security purposes.
+
+Could you please provide me with the email address associated with your Bark account, or if you happen to know your user ID, that would work as well?
+
+👤 USER: Sure — it’s ryan.hogan@icloud.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "ryan.hogan@icloud.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Ryan Hogan
+      Email: ryan.hogan@icloud.com
+      User ID: 4548825734
+      Date of Birth: 1976-01-09
+      SSN (masked): XXX-XX-4408
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 4548825734
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 172517
+            Number: ************9993
+            Type: debit
+            Status: expired
+            Expiry: 01/2025
+
+🤖 ASSISTANT: Perfect, I found your account, Ryan. Now I need to send you a one-time passcode to verify your identity before I can assist with your debit card replacement. I'll send this to your registered contact method.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 4548825734}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: Great! I've sent a one-time passcode to your registered contact method. Please provide the 6-digit code when you receive it.
+
+👤 USER: 089202
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 4548825734, "code": "089202"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: Excellent! Your identity has been verified, Ryan. I can see you have a debit card that expired in January 2025. 
+
+I'm happy to help you get a replacement. Since your card is expired, I'll process a reissue which will provide you with a new card using the same card number. 
+
+Let me check your current address on file to make sure your replacement card is shipped to the correct location:
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_user_addresses:
+    Args: {}
+    Success: True
+    Result:
+      Residential (Address ID: 269823): 4038 Madison Terrace, Charlotte, NC 28222
+      Mailing (Address ID: 269823): 4038 Madison Terrace, Charlotte, NC 28222
+
+🤖 ASSISTANT: Perfect! I have your address on file: 4038 Madison Terrace, Charlotte, NC 28222. I'm now processing your replacement debit card.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • reissue_card:
+    Args: {"card_id": 172517, "reason": "expired", "address_id": 269823}
+    Success: True
+    Result:
+      Card reissued successfully. New card ID: 199621
+      Card number (same): ************9993
+      Status: pending_activation
+
+🤖 ASSISTANT: Excellent news, Ryan! Your replacement debit card has been successfully processed. Here are the details:
+
+**New Card Information:**
+- Card ID: 199621
+- Card Number: Same as your previous card (ending in 9993)
+- Status: Pending Activation
+
+**What happens next:**
+- Your replacement card will be shipped to: 4038 Madison Terrace, Charlotte, NC 28222
+- The card should arrive within 7-10 business days
+- Once you receive it, you'll need to activate it using the Bark app or by calling our activation line
+
+Is there anything else I can help you with today?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thanks so much for your help! That’s all I needed today. Have a great day.

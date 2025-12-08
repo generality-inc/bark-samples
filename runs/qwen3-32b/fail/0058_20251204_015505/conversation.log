@@ -1,0 +1,53 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi there — this is Bobby Sanchez. I need help unfreezing my debit card.
+
+🤖 ASSISTANT: How may I assist you today, Bobby? To help with unfreezing your debit card, I'll need to verify your identity. Could you please provide the email address associated with your Bark account?
+
+👤 USER: Sure—it's bobby.sanchez@hotmail.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "bobby.sanchez@hotmail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Bobby Sanchez
+      Email: bobby.sanchez@hotmail.com
+      User ID: 4689475053
+      Date of Birth: 1994-05-16
+      SSN (masked): XXX-XX-3112
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 4689475053
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 183794
+            Number: ************2098
+            Type: debit
+            Status: closed
+            Expiry: 09/2030
+
+🤖 ASSISTANT: The status of your debit card (ending in 2098) currently shows as **closed** in our system. This means the card is no longer active and cannot be used for transactions. If you’d like to resolve this, could you clarify:  
+
+1. **Did you intentionally close this card previously?** If so, we can discuss options like reissuing a new card.  
+2. **Is there another issue (e.g., accidentally closed, incorrect status)?**  
+
+Once confirmed, I’ll send a one-time passcode to your email to authenticate the request. Let me know how you’d like to proceed!
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thanks for confirming. I closed the card a couple of days ago, so no unfreezing is needed. I’m all set—appreciate the help!

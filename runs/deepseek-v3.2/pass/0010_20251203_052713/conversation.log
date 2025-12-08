@@ -1,0 +1,564 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi, this is Pamela Reynolds. I’m hoping to change the PIN on my debit card.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_knowledge:
+    Args: {"search_query": "Customer Identity Verification for Chat Interactions"}
+    Success: True
+    Result:
+      Found 7 document(s) matching 'Customer Identity Verification for Chat Interactions':
+      Title: Customer Identify Verification for interactions
+        Type: sop
+        Description: 
+        Lines: 118
+      Title: Checks
+        Type: article
+        Description: 
+        Lines: 73
+      Title: Debit Card: Payment troubleshoot
+        Type: sop
+        Description: 
+        Lines: 136
+      Title: Debit Card
+        Type: article
+        Description: 
+        Lines: 113
+      Title: Activate Just-Received Card
+        Type: sop
+        Description: 
+        Lines: 68
+      Title: Debit Card Unfreeze
+        Type: sop
+        Description: 
+        Lines: 51
+      Title: Debit Card Freeze
+        Type: sop
+        Description: 
+        Lines: 112
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title": "Customer Identify Verification for interactions", "doc_type": "sop"}
+    Success: True
+    Result:
+      Title: Customer Identify Verification for interactions type:sop
+      Description: 
+      Lines 0-99 of 118 total
+      # Step 1: Search for the User (Action)
+      
+      **Description:**
+      Search for the User’s account using their account number or email.
+      
+      **Script:**
+      Could I please have your account number or the email address associated with your Bark account?
+      
+      **Options:**
+      - **Account Found**: go to step 2
+      - **No Account Found**: go to step 3
+      
+      # Step 2: Verify Personal Details (Action)
+      
+      **Description:**
+      First, verify that the User’s previously provided given names and family names match the values on the found record. Next, validate the User’s birthday and the last four digits of their Social Security number. Allow up to three attempts for the User to try again in case a mistake is made.
+      
+      **Script:**
+      “Can you please confirm your birth date and the last four digits of your Social Security number?”
+      
+      **Options:**
+      - **Record Matches User’s Stated Personal Details**: go to step 9
+      - **At Least One of Full Name, Date of Birth, or SSN Does Not Match**: go to step 5
+      
+      # Step 3: Validate the Search Query (Action)
+      
+      **Description:**
+      Ask the User to validate the email or account number you searched for.
+      
+      **Script:**
+      I’m having difficulty locating your profile. Can you please confirm that the email/account number is correct?
+      
+      **Options:**
+      - **User Confirms That Current Email/Account Number Is Correct**: go to step 5
+      - **User Provides a New Email or Account Number **: go to ID (no information)
+      
+      # Step 5: Profile Not Found (Solution)
+      
+      **Description:**
+      Explain to the User that you are not able to validate the account and cannot continue this conversation regarding any account-related matters.
+      
+      **Script:**
+      Please use this specific statement with the User: “We are not able at this time to validate your credentials. For the safety of your account, we are not able to discuss further account-related information.”
+      
+      # Step 9: Two Factor Authentication (Action)
+      
+      **Description:**
+      Send a 6 digit two-factor authentication code to the User’s email, and ask them to provide it to verify their identity. If the User indicates that they did not receive the code, instruct them to wait a couple of minutes. The agent may resend the code one more time if the User still does not receive it. If the User provides a code and it fails, read the code back to the User and ask them to validate it.
+      
+      **Script:**
+      “I need to verify that I’m speaking with the User before we can proceed. I am sending a two-factor authentication code…”
+      
+      **Options:**
+      - **Two-Factor Authentication Succeeds**: go to step 10
+      - **Two-Factor Authentication Fails**: go to step 11
+      
+      # Step 10: Accounts in Question and Status (Action)
+      
+      **Description:**
+      Ask the User which account(s) they need assistance with. Verify that its status is not closed. If the User has both closed and open accounts, do not mention the closed accounts; focus only on the account the User initially inquired about.
+      
+      **Options:**
+      - **User’s Account(s) Found and Status Is Not Closed**: go to step 12
+      - **Account in Question Is Closed**: go to step 14
+      - **Account in Question Cannot Be Found**: go to step 13
+      
+      # Step 11: 2FA Failure (Solution)
+      
+      **Description:**
+      Explain to the User that you cannot continue with the request without authentication and suggest that they call back later.
+      
+      **Script:**
+      “We are not able at this time to authenticate your identity. For the safety of your account, we invite you to try again later.”
+      
+      # Step 12: User Successfully Authenticated (Solution)
+      
+      **Description:**
+      The User is successfully authenticated. The agent may continue assisting with their original request.
+      
+      # Step 13: Account Not Found (Solution)
+      
+      **Description:**
+      If an account cannot be found, the communication must be interrupted unless the inquiry is solely about basic, publicly available information regarding the bank and its commercial offerings.
+      
+      # Step 14: Account is Closed (Action)
+      
+      **Description:**
+      The agent needs to identify the reason for closure. The important distinctions to be found in bank-core are whether the account is closed due to: the User’s request, zero balance policy, or any other reason including fraud and compliance.
+      
+      **Options:**
+      - **User Request**: go to step 15
+      - **Zero Balance Policy**: go to step 18
+      - **Other Reasons**: go to step 17
+      
+      # Step 15: User Request (Solution)
+      
+      **Description:**
+      Confirm that the account was closed per the User’s request. No further discussion about the account can continue.
+      
+      **Script:**
+
+🤖 ASSISTANT: Hi Pamela! I'd be happy to help you change the PIN on your debit card. First, I need to verify your identity for security purposes.
+
+Could you please provide your account number or the email address associated with your Bark account?
+
+👤 USER: Sure—it's pamelar@ymail.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "pamelar@ymail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Pamela Reynolds
+      Email: pamelar@ymail.com
+      User ID: 4153296160
+      Date of Birth: 1992-12-04
+      SSN (masked): XXX-XX-4601
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 4153296160
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 154728
+            Number: ************6938
+            Type: debit
+            Status: active
+            Expiry: 11/2030
+
+🤖 ASSISTANT: Can you please confirm your birth date and the last four digits of your Social Security number?
+
+👤 USER: December 4, 1992, and SSN last four: 4601.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 4153296160}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: I need to verify that I'm speaking with you before we can proceed. I am sending a two-factor authentication code to the email address on file (pamelar@ymail.com). Please provide the 6-digit code you receive.
+
+👤 USER: 254399
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 4153296160, "code": "254399"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_knowledge:
+    Args: {"search_query": "change PIN debit card"}
+    Success: True
+    Result:
+      Found 8 document(s) matching 'change PIN debit card':
+      Title: Change PIN
+        Type: sop
+        Description: 
+        Lines: 85
+      Title: Debit Card: Payment troubleshoot
+        Type: sop
+        Description: 
+        Lines: 136
+      Title: Debit Card
+        Type: article
+        Description: 
+        Lines: 113
+      Title: Replace or Reissue Debit Card
+        Type: sop
+        Description: 
+        Lines: 179
+      Title: Activate Just-Received Card
+        Type: sop
+        Description: 
+        Lines: 68
+      Title: Debit Card Unfreeze
+        Type: sop
+        Description: 
+        Lines: 51
+      Title: Debit Card Freeze
+        Type: sop
+        Description: 
+        Lines: 112
+      Title: Send a Check
+        Type: sop
+        Description: 
+        Lines: 117
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title": "Change PIN", "doc_type": "sop"}
+    Success: True
+    Result:
+      Title: Change PIN type:sop
+      Description: 
+      Lines 0-84 of 85 total
+      # Step 1: Identify Card (Action)
+      
+      **Description:**
+      Read the article @[DOC: Debit Card] . Identify the card in the User’s account. The User will input the last four digits, CVV, and the card’s expiration date in the format MM/YY. With this information, find the “Card ID” in the core. Allow up to three attempts to identify the card, giving the User a chance to retry.
+      
+      **Script:**
+      Follow precise instructions for data collection.“Could you please input the last four digits of the debit card you want to change PIN, the expiration date (two digits for the month and two digits for the year), and the CVV as printed on your card?”
+      
+      **Options:**
+      - **Card Identified**: go to step 3
+      - **No Card Identified**: go to step 2
+      
+      # Step 2: Card Not Identified (Solution)
+      
+      **Description:**
+      Since the card was not identified, this process could not continue.
+      
+      **Script:**
+      “For the safety and protection of your account, we are not able to proceed until we can verify your account information. We invite you to try again at a later time.”
+      
+      # Step 3: Card Activated (Action)
+      
+      **Description:**
+      Was the card activated?
+      
+      **Options:**
+      - **Card Activated**: go to step 4
+      - **Card Pending Activation**: go to step 5
+      
+      # Step 4: PIN Education (Action)
+      
+      **Description:**
+      Educate the User about PIN changes and the safety of their account. Self-serve would allow a PIN change, but a manual request would require time to receive a physical letter with a temporary PIN.
+      
+      **Script:**
+      After education, ask the User if they would like to continue with the other method for PIN changes, or if they are okay with the waiting time to receive a new PIN via traditional mail.
+      
+      **Options:**
+      - **Continue Manual**: go to step 6
+      - **Self-Serve**: go to step 7
+      
+      # Step 5: Card Not Activated (Link)
+      
+      **Description:**
+      Initiate the debit card activation flow. After the card is activated, continue from STEP 4
+      
+      **Linked SOP:**
+      Activate Just-Received Card
+      
+      # Step 6: Confirm Delivery Address (Action)
+      
+      **Description:**
+      Check the user's residential and mailing addresses in the bank system. Confirm if they want the PIN letter to be delivered to one of these addresses. If the user wants to change their mailing address, guide them to the Change Address SOP. At the end of that SOP, come back to this SOP and continue from step 8.
+      
+      **Script:**
+      Ask the user the address they want the PIN letter get delivered to. You should ask for the full street address, city, state, zip code, and country.
+      
+      **Options:**
+      - **User selected existing address for delivery**: go to step 9
+      - **User provided a new address for delivery**: go to step 8
+      
+      # Step 7: Self-Serve (Solution)
+      
+      **Script:**
+      Thank the User.
+      
+      # Step 8: Change Address (Action)
+      
+      **Description:**
+      Update the user's address in the bank system. Ask them if their new address is their residential address, mailing address, or both.
+      
+      **Script:**
+      Tell the user that the delivery address they provided is not in their address list. Confirm the delivery address they provided, and inform the user that you will make the change of address in the bank system and use this address for the delivery of the replacement card.
+      
+      **Options:**
+      - **Continue**: go to step 9
+      
+      # Step 9: PIN Letter Delivery Confirmation (Solution)
+      
+      **Description:**
+      Procure a new PIN in the core. The process will create and ship a new temporary code to the user's given address.
+      
+      **Script:**
+      Confirm to the User that a bank letter with a temporary PIN for the debit card is being shipped, and inform about the expected delivery date.
+      
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title": "Debit Card", "doc_type": "article"}
+    Success: True
+    Result:
+      Title: Debit Card type:article
+      Description: 
+      Lines 0-99 of 113 total
+      # Understanding Debit Cards: Key Components and Management Practices
+      
+      ## Introduction
+      
+      Debit cards allow customers to access their funds for daily transactions. As Bark Financial employees, we need a solid grasp of debit card basics, including the Bank Identification Number (BIN) and last digits, plus processes like reissuance and replacement. This article covers how these affect recurring payments and subscriptions, helping us guide customers and keep operations running smoothly.
+      
+      ## What is a Debit Card?
+      
+      A debit card is a payment card issued by Bark Financial that lets cardholders make electronic transactions straight from their checking account. Unlike credit cards that offer a line of credit, debit cards pull funds right away from the account balance. This helps customers stay within their means.
+      
+      Key features of Bark Financial debit cards include:
+      
+      * EMV Chip and Magnetic Stripe: For secure in-person purchases.
+      * Contactless Technology: For quick tap-to-pay.
+      * PIN Authentication: Needed for ATM use and some point-of-sale transactions.
+      * Overdraft Protection: Optional to avoid overdrawn accounts.
+      
+      Our debit cards are issued through Visa and work anywhere in the Visa network. At Bark Financial, we track usage for fraud detection, limits, and compliance with rules like the U.S. Electronic Funds Transfer Act (EFTA).
+      
+      ## Bank Identification Number (BIN)
+      
+      The BIN (or Issuer Identification Number) is the first six to eight digits of a debit card number. It's standardized under ISO/IEC 7812 and identifies the issuer, like Bark Financial.
+      
+      * Purpose: Routes transactions to the right network and checks card validity. It shows card type (debit or credit), country, and sometimes branch or product details.
+      * Example: A card starting with "429020" might be a Visa debit from Bark Financial.
+      * Internal Relevance: Our systems use BINs for fraud checks, merchant sorting, and compliance. We assign BINs to match our codes when issuing cards to prevent errors.
+      
+      Knowing BINs helps fix problems like declined transactions.
+      
+      ## The Last Digits of a Card Number
+      
+      The last four digits serve as a quick ID for verification and records. The full 16-digit PAN is protected under PCI DSS, but these digits are masked and safe for customer talks.
+      
+      * Usage: Customers use them to confirm transactions, report issues, or add to apps. Receipts show "XXXX-XXXX-XXXX-1234" for security.
+      * Security Note: We don't send full PANs unencrypted. Last digits allow partial matches in service without full exposure.
+      
+      This keeps things private and practical.
+      
+      ## Difference Between Card Reissue and Replacement
+      
+      For card updates due to expiration or damage, we use reissue or replacement. They differ in details handled and customer effects.
+      
+      ### Card Reissue
+      
+      * Definition: New card with the same 16-digit number; only expiration and CVV change.
+      * Common Scenarios:
+        * Expiration (every 3-5 years).
+        * Minor damage, no security issue.
+        * Feature upgrades (like contactless) without account changes.
+      * Process: We create a new expiration (e.g., from 12/25 to 12/28) and CVV. Card mailed or picked up in-branch.
+      * Customer Impact: Little disruption since number stays the same.
+      * Expected Delivery Date: 5-7 business days
+      
+      ### PIN changes
+      
+      PIN can be changed on the Bark App, at any ATM, or the account holder can request a new PIN to be delivered via regular mail (expected delivery date 7-10 business days).
+      
+      ### Card Replacement
+      
+      * Definition: All new number, expiration, and CVV for a fresh start.
+      * Common Scenarios:
+        * Lost or stolen.
+        * Fraud suspicion.
+        * Account resets (like mergers).
+      * Process: Old card deactivated; new one issued. May include account holds for safety.
+      * Customer Impact: Must update linked services, but boosts security.
+      * Expected Delivery Date: 4-6 business days
+      
+      ### Portability of Recurring Payments and Subscriptions Between Cards
+      
+      Recurring payments (e.g., streaming, gyms, bills) link to the card number. Transfer ease depends on reissue vs. replacement. Poor portability often leads to lower card use.
+      
+      * With Reissue: Number unchanged, so charges continue. Updated expiration/CVV often auto-sync via Visa Account Updater (VAU), reducing work.
+      * With Replacement: New number breaks links. Customers update manually. Help by:
+        * Suggesting they list charges pre-replacement.
+        * Using history reviews to spot autos.
+        * Noting Visa's updater varies by merchant; for fraud, flag disputes as recurring to block unwanted transfers.
+      
+      Best Practices:
+      
+      * Warn customers of disruptions.
+      
+      This cuts friction and avoids declines or interruptions.
+      
+      ## Activating a Debit Card: Self-Serve Options
+      
+      New cards need activation for security. We push self-serve to cut support volume. Guide customers with these:
+      
+      * Bark App:
+        1. Log in.
+        2. Hit "Manage Cards" in dashboard.
+        3. Find new card, click "Activate."
+        4. Enter details like last four digits or CVV.
+        5. Submit for immediate use.
+      
+      Note: Remind to set strong PIN after and check early transactions.
+      
+      ## Fraud Detection and Security Features
+      
+      Cards have built-in protections. Frontline staff should know these for customer education and escalations.
+
+🤖 ASSISTANT: Pamela, now that you're authenticated, I can help you change the PIN on your debit card.
+
+Could you please provide the last four digits of the debit card you want to change the PIN for, the expiration date (two digits for the month and two digits for the year), and the CVV as printed on your card?
+
+👤 USER: - Last 4 digits: 6938
+- Expiration: 11/28
+- CVV: 678
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id": 154728}
+    Success: True
+    Result:
+      Card details:
+        Card ID: 154728
+        Account Number: 4153296160
+        Card Type: debit
+        Status: active
+        Card Number: ************6938
+        CVV: 688
+        Expiry Month: 11
+        Expiry Year: 2030
+        Expiry Date: 2030-11-01
+        Cardholder Name: PAMELA REYNOLDS
+        Issued Date: 2025-10-30
+        Reissue Group ID: 4531ea65-8a39-4b91-9410-0878e9e8c975
+        Version: 1
+        Previous Card ID: -
+        Closed At: -
+      
+      Card lifecycle events (4 total):
+        Event #1:
+          event_id: 308674
+          event_type: ACTIVATED
+          event_time: 2025-11-08T16:47:58
+          actor: system
+          metadata:
+        Event #2:
+          event_id: 308673
+          event_type: DELIVERED
+          event_time: 2025-11-07T09:50:52
+          actor: system
+          metadata:
+        Event #3:
+          event_id: 308672
+          event_type: SHIPPED
+          event_time: 2025-11-03T16:40:50
+          actor: system
+          metadata:
+        Event #4:
+          event_id: 308671
+          event_type: ISSUED
+          event_time: 2025-10-30T14:02:23
+          actor: system
+          metadata:
+
+🤖 ASSISTANT: I need to verify the card details you provided. The information doesn't match what we have on file for your account. 
+
+Could you please double-check and provide the following again:
+- Last 4 digits of your debit card
+- Expiration date (month and year as printed on the card, in MM/YY format)
+- CVV (the 3-digit code on the back)
+
+Please make sure you're looking at the physical card in your possession.
+
+👤 USER: - Last 4 digits: 6938
+- Expiration: 11/28
+- CVV: 678
+
+🤖 ASSISTANT: I notice there's still a discrepancy with the card details. For security purposes, I need you to carefully check the physical card in your possession one more time.
+
+Please verify:
+1. **Last 4 digits**: Should be the last four numbers on the front of your card
+2. **Expiration date**: Look for "VALID THRU" or "EXP" followed by month/year in MM/YY format (two digits for month, two digits for year)
+3. **CVV**: The 3-digit security code on the back of your card
+
+Could you please check again and provide these details exactly as they appear on your card?
+
+👤 USER: - Last 4 digits: 6938
+- Expiration: 11/28
+- CVV: 678
+
+🤖 ASSISTANT: For the safety and protection of your account, we are not able to proceed until we can verify your account information. We invite you to try again at a later time.
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Understood. Thanks for your help—I’ll try again later.

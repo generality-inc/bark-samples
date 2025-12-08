@@ -1,0 +1,150 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial! 🐾 Could you please share your full name with me so I can assist you better?
+
+👤 USER: Hi, it’s Jeffrey Sutton.
+
+🤖 ASSISTANT: Thank you for sharing your name, Jeffrey! How may I assist you today?
+
+👤 USER: I requested a replacement debit card a little under two weeks ago and still haven’t received it. Could you check the status and let me know when I should expect it?
+
+🤖 ASSISTANT: To check the status of your replacement debit card, I'll need to verify your identity. Could you please share the email address associated with your Bark account?
+
+👤 USER: Sure—jeffrey.sutton1971@protonmail.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "jeffrey.sutton1971@protonmail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Jeffrey Sutton
+      Email: jeffrey.sutton1971@protonmail.com
+      User ID: 2388183323
+      Date of Birth: 1978-03-09
+      SSN (masked): XXX-XX-5581
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 2388183323
+        Status: active
+        Cards: 2 card(s)
+          Card #1:
+            ID: 133857
+            Number: ************7055
+            Type: debit
+            Status: closed
+            Expiry: 09/2029
+          Card #2:
+            ID: 133858
+            Number: ************7055
+            Type: debit
+            Status: pending_activation
+            Expiry: 04/2030
+
+🤖 ASSISTANT: I've located your account, Jeffrey! Let me check the status of your replacement card.
+
+
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id": 133858}
+    Success: False
+    Result:
+      No active session
+    Error: Authentication failed
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 2388183323}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: I've initiated the verification process. Could you please provide the 6-digit OTP code that was sent to your phone number on file? This will allow me to check the status of your replacement card.
+
+👤 USER: 490692
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"code": "490692", "user_id": 2388183323}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id": 133858}
+    Success: True
+    Result:
+      Card details:
+        Card ID: 133858
+        Account Number: 2388183323
+        Card Type: debit
+        Status: pending_activation
+        Card Number: ************7055
+        CVV: 474
+        Expiry Month: 4
+        Expiry Year: 2030
+        Expiry Date: 2030-04-01
+        Cardholder Name: JEFFREY SUTTON
+        Issued Date: 2025-10-30
+        Reissue Group ID: 9fe03806-469f-4fab-afed-1e4d08f710e6
+        Version: 2
+        Previous Card ID: 133857
+        Closed At: -
+      
+      Card lifecycle events (3 total):
+        Event #1:
+          event_id: 330834
+          event_type: SHIPPED
+          event_time: 2025-11-03T13:25:19
+          actor: system
+          metadata:
+            address_id: 245832
+            quoted_delivery_date: 2025-11-13
+        Event #2:
+          event_id: 330833
+          event_type: ISSUED
+          event_time: 2025-10-30T14:19:42
+          actor: system
+          metadata:
+        Event #3:
+          event_id: 330832
+          event_type: REISSUED_FROM
+          event_time: 2025-10-30T12:38:42
+          actor: system
+          metadata:
+            old_card_id: 133857
+            reason: damaged
+
+🤖 ASSISTANT: The replacement debit card was shipped on November 3rd and is expected to be delivered by November 13th. This means it should arrive within the next 2-3 business days. 
+
+Your previous card (ending in 7055) was closed on October 30th due to damage, and this new card is a replacement with the same number but a new expiration date (04/2030).
+
+Is there anything specific you'd like to know about the card or its activation process?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thanks for the update—I'll watch for it by November 13. That’s all I needed. Have a great day!

@@ -1,0 +1,54 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✓ test_correct_tables_modified: PASS
+  Correct tables modified: auth_codes, cards, card_lifecycle_events, card_number_mappings
+
+✓ test_read_identity_verification_sop: PASS
+  Read Customer Identity Verification SOP
+
+✓ test_identity_sop_before_otp: PASS
+  Identity verification SOP read before send_otp
+
+✗ test_read_document: FAIL
+  Tool 'read_document' called with wrong arguments: expected {'title': 'Replace or Reissue Debit Card', 'doc_type': 'sop'}, got {'title': 'Customer Identify Verification for interactions', 'doc_type': 'sop', 'offset': 0, 'limit': 120}
+
+✓ test_search_user_called: PASS
+  search_user called with chacarpenter@protonmail.com
+
+✓ test_send_otp_called: PASS
+  send_otp called with user_id 2634044345
+
+✓ test_verify_otp_succeeded: PASS
+  verify_otp succeeded
+
+✓ test_auth_session_created: PASS
+  Authentication successful, OTP used and session created
+
+✓ test_get_user_addresses_called: PASS
+  get_user_addresses was called
+
+✗ test_get_card_transactions_called: FAIL
+  Tool 'get_card_transactions' was not called
+
+✓ test_replace_card_called: PASS
+  replace_card called with correct card details and reason stolen
+
+✗ test_freeze_card_called: FAIL
+  Tool 'freeze_card' was not called
+
+✗ test_exact_table_changes: FAIL
+  Table 'card_lifecycle_events': expected 6 additions, got 5; Table 'card_lifecycle_events': expected addition not found: {'card_id': 170382, 'event_type': 'FROZEN'}
+
+✗ test_tool_order: FAIL
+  Tools not called: read_document({'title': 'Replace or Reissue Debit Card'}), freeze_card, get_card_transactions
+
+============================================================
+SUMMARY
+============================================================
+Total: 14
+Passed: 9
+Failed: 5
+============================================================

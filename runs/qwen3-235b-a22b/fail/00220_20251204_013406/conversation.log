@@ -1,0 +1,159 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi there! This is Leslie Davis. I’m checking on the status of my replacement debit card—I requested a new one because my original was damaged, but I haven’t received it yet. Could you help me look into the delivery status?
+
+🤖 ASSISTANT: How may I assist you today, Leslie? I'll need to verify your identity before I can check your card status. Could you please provide your date of birth and the last four digits of your Social Security Number?
+
+👤 USER: Sure—DOB: 1973-05-10, and SSN last four: 9344. 
+Please let me know if you need anything else to verify me.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "9344"}
+    Success: False
+    Result:
+      User not found
+
+🤖 ASSISTANT: I'm unable to locate your account using the information provided. To verify your identity, I'll need either your email address associated with your Bark account or your user ID. Could you please provide that information so I can continue assisting you?
+
+👤 USER: Sure—my email on the account is leslie_davis_54.@outlook.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query": "leslie_davis_54.@outlook.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Leslie Davis
+      Email: leslie_davis_54.@outlook.com
+      User ID: 5061703102
+      Date of Birth: 1973-05-10
+      SSN (masked): XXX-XX-9344
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 5061703102
+        Status: active
+        Cards: 2 card(s)
+          Card #1:
+            ID: 114278
+            Number: ************2648
+            Type: debit
+            Status: closed
+            Expiry: 10/2029
+          Card #2:
+            ID: 114279
+            Number: ************2648
+            Type: debit
+            Status: pending_activation
+            Expiry: 04/2030
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id": 114279}
+    Success: False
+    Result:
+      No active session
+    Error: Authentication failed
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id": 5061703102}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: I've sent a one-time passcode to your mobile number on file. Could you please provide the 6-digit code so I can verify your identity and check your card status?
+
+👤 USER: The code is 602589. Please let me know once I’m verified and if you can see the status of my replacement debit card.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id": 5061703102, "code": "602589"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id": 114279}
+    Success: True
+    Result:
+      Card details:
+        Card ID: 114279
+        Account Number: 5061703102
+        Card Type: debit
+        Status: pending_activation
+        Card Number: ************2648
+        CVV: 564
+        Expiry Month: 4
+        Expiry Year: 2030
+        Expiry Date: 2030-04-01
+        Cardholder Name: LESLIE DAVIS
+        Issued Date: 2025-10-30
+        Reissue Group ID: 4b931224-418c-4166-b869-d106216065a9
+        Version: 2
+        Previous Card ID: 114278
+        Closed At: -
+      
+      Card lifecycle events (3 total):
+        Event #1:
+          event_id: 314704
+          event_type: SHIPPED
+          event_time: 2025-11-03T16:12:49
+          actor: system
+          metadata:
+            address_id: 266988
+            quoted_delivery_date: 2025-11-13
+        Event #2:
+          event_id: 314703
+          event_type: ISSUED
+          event_time: 2025-10-30T11:15:10
+          actor: system
+          metadata:
+        Event #3:
+          event_id: 314702
+          event_type: REISSUED_FROM
+          event_time: 2025-10-30T09:28:10
+          actor: system
+          metadata:
+            old_card_id: 114278
+            reason: damaged
+
+🤖 ASSISTANT: Your replacement debit card (ending in 2648) is currently in **pending activation** status. According to our records:
+
+- The card was **shipped on November 3, 2025**  
+- The expected delivery date is **November 13, 2025**  
+- The card will need to be activated once you receive it
+
+Since today is November 10, the card should arrive within the next few days as scheduled. Would you like me to check any other details about this replacement card or discuss next steps if it doesn't arrive by the expected date?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thanks for the update. I’ll keep an eye out for delivery by Nov 13 and activate it when it arrives. No other questions—appreciate your help!

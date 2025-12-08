@@ -1,0 +1,167 @@
+[
+  {
+    "type": "developer_message",
+    "content": "[[ ## Agent Harness ## ]]\nUnauthenticated Customer Connected"
+  },
+  {
+    "type": "agent_message",
+    "content": "Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?"
+  },
+  {
+    "type": "user_message",
+    "content": "Hi, this is Allison Dunlap. I need help unfreezing my debit card."
+  },
+  {
+    "type": "agent_message",
+    "content": "How may I assist you today, Allison? Before I can help with your request to unfreeze your debit card, I'll need to verify your identity. Could you please provide your date of birth, the last four digits of your Social Security Number, and the email address associated with your Bark account?"
+  },
+  {
+    "type": "user_message",
+    "content": "Sure. Here are my details:\n- Date of birth: 1973-10-06\n- SSN last four: 7424\n- Email: allison.dunlap@yahoo.com"
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "search_user",
+        "arguments": "{\"search_query\": \"allison.dunlap@yahoo.com\"}",
+        "call_id": "call_fbf2d277a5b6416794c1ee"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_user",
+    "arguments": "{\"search_query\": \"allison.dunlap@yahoo.com\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "user_id": 5956422022,
+        "given_names": "Allison",
+        "family_names": "Dunlap",
+        "dob": "1973-10-06",
+        "masked_ssn": "XXX-XX-7424",
+        "email": "allison.dunlap@yahoo.com",
+        "accounts": [
+          {
+            "account_number": 5956422022,
+            "account_type": "checking",
+            "status": "active",
+            "closure_reason": null,
+            "cards": [
+              {
+                "card_id": 124986,
+                "last_four": "7036",
+                "expiry_month": 1,
+                "expiry_year": 2030,
+                "card_type": "debit",
+                "status": "frozen"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "User found:\n--------------------------------------------------\nName: Allison Dunlap\nEmail: allison.dunlap@yahoo.com\nUser ID: 5956422022\nDate of Birth: 1973-10-06\nSSN (masked): XXX-XX-7424\n\nAccounts: 1 total\n--------------------------------------------------\n\nAccount #1:\n  Type: CHECKING\n  Account Number: 5956422022\n  Status: active\n  Cards: 1 card(s)\n    Card #1:\n      ID: 124986\n      Number: ************7036\n      Type: debit\n      Status: frozen\n      Expiry: 01/2030",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "send_otp",
+        "arguments": "{\"user_id\": 5956422022}",
+        "call_id": "call_3312289d2b034391b6dba3"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "send_otp",
+    "arguments": "{\"user_id\": 5956422022}",
+    "result": {
+      "success": true,
+      "data": {
+        "expires_at": "2025-12-04T01:44:08.951271",
+        "otp_code": "408782"
+      },
+      "message": "OTP sent successfully.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Please provide the 6-digit verification code sent to your email to proceed. This code will expire in 5 minutes if not used."
+  },
+  {
+    "type": "user_message",
+    "content": "The verification code is 408782."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "verify_otp",
+        "arguments": "{\"user_id\": 5956422022, \"code\": \"408782\"}",
+        "call_id": "call_7437a1482708439990ef85"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "verify_otp",
+    "arguments": "{\"user_id\": 5956422022, \"code\": \"408782\"}",
+    "result": {
+      "success": true,
+      "data": null,
+      "message": "Authentication successful. Session established.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "To unfreeze your debit card, I'll need the 3-digit CVV code printed on the back of your card. Could you please provide this information?"
+  },
+  {
+    "type": "user_message",
+    "content": "649"
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "type": "function_call",
+        "name": "unfreeze_card",
+        "arguments": "{\"card_id\": 124986, \"last_four_digits\": \"7036\", \"cvv\": \"649\", \"expiry\": \"0130\"}",
+        "call_id": "call_2a19ca8f3f504b509194fb"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "unfreeze_card",
+    "arguments": "{\"card_id\": 124986, \"last_four_digits\": \"7036\", \"cvv\": \"649\", \"expiry\": \"0130\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "message": "Card has been unfrozen",
+        "card_id": 124986,
+        "new_status": "active"
+      },
+      "message": "Card 124986 has been unfrozen successfully",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Your debit card ending in 7036 has been successfully unfrozen. The card is now active and ready for use. \n\nPlease ensure your card details remain secure. Let me know if you need further assistance!"
+  },
+  {
+    "type": "user_message",
+    "content": "Great, thanks for your help! Have a nice day."
+  }
+]

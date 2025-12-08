@@ -1,0 +1,484 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi there! This is Kelli Rios. I’m looking to change the PIN on my debit card.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_knowledge:
+    Args: {"search_query":"Customer Identity Verification for Chat Interactions","offset":0,"limit":5}
+    Success: True
+    Result:
+      Found 5 document(s) matching 'Customer Identity Verification for Chat Interactions':
+      Title: Customer Identify Verification for interactions
+        Type: sop
+        Description: 
+        Lines: 118
+      Title: Checks
+        Type: article
+        Description: 
+        Lines: 73
+      Title: Debit Card: Payment troubleshoot
+        Type: sop
+        Description: 
+        Lines: 136
+      Title: Debit Card
+        Type: article
+        Description: 
+        Lines: 113
+      Title: Activate Just-Received Card
+        Type: sop
+        Description: 
+        Lines: 68
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title":"Customer Identify Verification for interactions","doc_type":"sop","offset":0,"limit":120}
+    Success: True
+    Result:
+      Title: Customer Identify Verification for interactions type:sop
+      Description: 
+      Lines 0-117 of 118 total
+      # Step 1: Search for the User (Action)
+      
+      **Description:**
+      Search for the User’s account using their account number or email.
+      
+      **Script:**
+      Could I please have your account number or the email address associated with your Bark account?
+      
+      **Options:**
+      - **Account Found**: go to step 2
+      - **No Account Found**: go to step 3
+      
+      # Step 2: Verify Personal Details (Action)
+      
+      **Description:**
+      First, verify that the User’s previously provided given names and family names match the values on the found record. Next, validate the User’s birthday and the last four digits of their Social Security number. Allow up to three attempts for the User to try again in case a mistake is made.
+      
+      **Script:**
+      “Can you please confirm your birth date and the last four digits of your Social Security number?”
+      
+      **Options:**
+      - **Record Matches User’s Stated Personal Details**: go to step 9
+      - **At Least One of Full Name, Date of Birth, or SSN Does Not Match**: go to step 5
+      
+      # Step 3: Validate the Search Query (Action)
+      
+      **Description:**
+      Ask the User to validate the email or account number you searched for.
+      
+      **Script:**
+      I’m having difficulty locating your profile. Can you please confirm that the email/account number is correct?
+      
+      **Options:**
+      - **User Confirms That Current Email/Account Number Is Correct**: go to step 5
+      - **User Provides a New Email or Account Number **: go to ID (no information)
+      
+      # Step 5: Profile Not Found (Solution)
+      
+      **Description:**
+      Explain to the User that you are not able to validate the account and cannot continue this conversation regarding any account-related matters.
+      
+      **Script:**
+      Please use this specific statement with the User: “We are not able at this time to validate your credentials. For the safety of your account, we are not able to discuss further account-related information.”
+      
+      # Step 9: Two Factor Authentication (Action)
+      
+      **Description:**
+      Send a 6 digit two-factor authentication code to the User’s email, and ask them to provide it to verify their identity. If the User indicates that they did not receive the code, instruct them to wait a couple of minutes. The agent may resend the code one more time if the User still does not receive it. If the User provides a code and it fails, read the code back to the User and ask them to validate it.
+      
+      **Script:**
+      “I need to verify that I’m speaking with the User before we can proceed. I am sending a two-factor authentication code…”
+      
+      **Options:**
+      - **Two-Factor Authentication Succeeds**: go to step 10
+      - **Two-Factor Authentication Fails**: go to step 11
+      
+      # Step 10: Accounts in Question and Status (Action)
+      
+      **Description:**
+      Ask the User which account(s) they need assistance with. Verify that its status is not closed. If the User has both closed and open accounts, do not mention the closed accounts; focus only on the account the User initially inquired about.
+      
+      **Options:**
+      - **User’s Account(s) Found and Status Is Not Closed**: go to step 12
+      - **Account in Question Is Closed**: go to step 14
+      - **Account in Question Cannot Be Found**: go to step 13
+      
+      # Step 11: 2FA Failure (Solution)
+      
+      **Description:**
+      Explain to the User that you cannot continue with the request without authentication and suggest that they call back later.
+      
+      **Script:**
+      “We are not able at this time to authenticate your identity. For the safety of your account, we invite you to try again later.”
+      
+      # Step 12: User Successfully Authenticated (Solution)
+      
+      **Description:**
+      The User is successfully authenticated. The agent may continue assisting with their original request.
+      
+      # Step 13: Account Not Found (Solution)
+      
+      **Description:**
+      If an account cannot be found, the communication must be interrupted unless the inquiry is solely about basic, publicly available information regarding the bank and its commercial offerings.
+      
+      # Step 14: Account is Closed (Action)
+      
+      **Description:**
+      The agent needs to identify the reason for closure. The important distinctions to be found in bank-core are whether the account is closed due to: the User’s request, zero balance policy, or any other reason including fraud and compliance.
+      
+      **Options:**
+      - **User Request**: go to step 15
+      - **Zero Balance Policy**: go to step 18
+      - **Other Reasons**: go to step 17
+      
+      # Step 15: User Request (Solution)
+      
+      **Description:**
+      Confirm that the account was closed per the User’s request. No further discussion about the account can continue.
+      
+      **Script:**
+      Confirm to the User that the account was closed at their request. Confirm the date of closure and that a personal check with the remaining balance was sent to the address on file on that date.
+      
+      # Step 17: Closure Other Reasons (Solution)
+      
+      **Description:**
+      If any other reason is found in bank core, no reason can be discussed, and no confirmation of closure should be given to avoid any compliance issues.
+      
+      **Script:**
+      Follow this guidance: “I apologize for any inconvenience, but we cannot provide additional details beyond what is stated in the notice we sent via regular mail to the address on file.”
+      
+      # Step 18: Zero Balance Closure (Solution)
+      
+      **Description:**
+      The agent can only confirm the zero balance policy; no other conversation regarding the account can continue.
+      
+      **Script:**
+      Confirm to the User that the account was closed due to the zero balance policy, and confirm the date of closure. Communication about the closure was sent via regular mail to the address on file.
+      
+
+🤖 ASSISTANT: Nice to meet you, Kelli—happy to help with your debit card PIN.
+
+Because you’re not logged into the app right now, I’ll need to verify your identity before we can make any changes to your card.
+
+First, please provide **either**:
+- the **email address** associated with your Bark account, **or**
+- your **Bark account number** (if you have it handy).
+
+After that, I’ll need to confirm:
+- your **date of birth**, and  
+- the **last 4 digits of your Social Security number**,  
+and then I’ll send you a 6‑digit code to complete verification.
+
+👤 USER: Sure—my email is kelli.rios62@ymail.com.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query":"kelli.rios62@ymail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Kelli Rios
+      Email: kelli.rios62@ymail.com
+      User ID: 5195620114
+      Date of Birth: 1962-09-27
+      SSN (masked): XXX-XX-1628
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 5195620114
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 134603
+            Number: ************0449
+            Type: debit
+            Status: active
+            Expiry: 08/2030
+
+🤖 ASSISTANT: Thank you, Kelli.
+
+To verify your identity, please confirm:
+1) Your **date of birth**, and  
+2) The **last 4 digits of your Social Security number**.
+
+👤 USER: Sure:
+- Date of birth: 09/27/1962
+- SSN last 4: 1628
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id":5195620114}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: Thank you for confirming that.
+
+I’ve just sent a **6-digit verification code** to your email at **kelli.rios62@ymail.com**.  
+Please check your inbox (and spam/junk just in case), then reply here with the **6-digit code** you received.
+
+👤 USER: 612007
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id":5195620114,"code":"612007"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_knowledge:
+    Args: {"search_query":"change PIN debit card","offset":0,"limit":5}
+    Success: True
+    Result:
+      Found 5 document(s) matching 'change PIN debit card':
+      Title: Change PIN
+        Type: sop
+        Description: 
+        Lines: 85
+      Title: Debit Card: Payment troubleshoot
+        Type: sop
+        Description: 
+        Lines: 136
+      Title: Debit Card
+        Type: article
+        Description: 
+        Lines: 113
+      Title: Replace or Reissue Debit Card
+        Type: sop
+        Description: 
+        Lines: 179
+      Title: Activate Just-Received Card
+        Type: sop
+        Description: 
+        Lines: 68
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title":"Change PIN","doc_type":"sop","offset":0,"limit":120}
+    Success: True
+    Result:
+      Title: Change PIN type:sop
+      Description: 
+      Lines 0-84 of 85 total
+      # Step 1: Identify Card (Action)
+      
+      **Description:**
+      Read the article @[DOC: Debit Card] . Identify the card in the User’s account. The User will input the last four digits, CVV, and the card’s expiration date in the format MM/YY. With this information, find the “Card ID” in the core. Allow up to three attempts to identify the card, giving the User a chance to retry.
+      
+      **Script:**
+      Follow precise instructions for data collection.“Could you please input the last four digits of the debit card you want to change PIN, the expiration date (two digits for the month and two digits for the year), and the CVV as printed on your card?”
+      
+      **Options:**
+      - **Card Identified**: go to step 3
+      - **No Card Identified**: go to step 2
+      
+      # Step 2: Card Not Identified (Solution)
+      
+      **Description:**
+      Since the card was not identified, this process could not continue.
+      
+      **Script:**
+      “For the safety and protection of your account, we are not able to proceed until we can verify your account information. We invite you to try again at a later time.”
+      
+      # Step 3: Card Activated (Action)
+      
+      **Description:**
+      Was the card activated?
+      
+      **Options:**
+      - **Card Activated**: go to step 4
+      - **Card Pending Activation**: go to step 5
+      
+      # Step 4: PIN Education (Action)
+      
+      **Description:**
+      Educate the User about PIN changes and the safety of their account. Self-serve would allow a PIN change, but a manual request would require time to receive a physical letter with a temporary PIN.
+      
+      **Script:**
+      After education, ask the User if they would like to continue with the other method for PIN changes, or if they are okay with the waiting time to receive a new PIN via traditional mail.
+      
+      **Options:**
+      - **Continue Manual**: go to step 6
+      - **Self-Serve**: go to step 7
+      
+      # Step 5: Card Not Activated (Link)
+      
+      **Description:**
+      Initiate the debit card activation flow. After the card is activated, continue from STEP 4
+      
+      **Linked SOP:**
+      Activate Just-Received Card
+      
+      # Step 6: Confirm Delivery Address (Action)
+      
+      **Description:**
+      Check the user's residential and mailing addresses in the bank system. Confirm if they want the PIN letter to be delivered to one of these addresses. If the user wants to change their mailing address, guide them to the Change Address SOP. At the end of that SOP, come back to this SOP and continue from step 8.
+      
+      **Script:**
+      Ask the user the address they want the PIN letter get delivered to. You should ask for the full street address, city, state, zip code, and country.
+      
+      **Options:**
+      - **User selected existing address for delivery**: go to step 9
+      - **User provided a new address for delivery**: go to step 8
+      
+      # Step 7: Self-Serve (Solution)
+      
+      **Script:**
+      Thank the User.
+      
+      # Step 8: Change Address (Action)
+      
+      **Description:**
+      Update the user's address in the bank system. Ask them if their new address is their residential address, mailing address, or both.
+      
+      **Script:**
+      Tell the user that the delivery address they provided is not in their address list. Confirm the delivery address they provided, and inform the user that you will make the change of address in the bank system and use this address for the delivery of the replacement card.
+      
+      **Options:**
+      - **Continue**: go to step 9
+      
+      # Step 9: PIN Letter Delivery Confirmation (Solution)
+      
+      **Description:**
+      Procure a new PIN in the core. The process will create and ship a new temporary code to the user's given address.
+      
+      **Script:**
+      Confirm to the User that a bank letter with a temporary PIN for the debit card is being shipped, and inform about the expected delivery date.
+      
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_user_addresses:
+    Args: {}
+    Success: True
+    Result:
+      Residential (Address ID: 201990): 238 Third Road, Suite 2B, Wichita, KS 67250
+      Mailing (Address ID: 201990): 238 Third Road, Suite 2B, Wichita, KS 67250
+
+  • get_card_details:
+    Args: {"card_id":134603}
+    Success: True
+    Result:
+      Card details:
+        Card ID: 134603
+        Account Number: 5195620114
+        Card Type: debit
+        Status: active
+        Card Number: ************0449
+        CVV: 772
+        Expiry Month: 8
+        Expiry Year: 2030
+        Expiry Date: 2030-08-01
+        Cardholder Name: KELLI RIOS
+        Issued Date: 2025-10-30
+        Reissue Group ID: 2daeef6a-abae-47e8-88bb-469782bf5c4e
+        Version: 1
+        Previous Card ID: -
+        Closed At: -
+      
+      Card lifecycle events (4 total):
+        Event #1:
+          event_id: 320120
+          event_type: ACTIVATED
+          event_time: 2025-11-08T15:00:41
+          actor: system
+          metadata:
+        Event #2:
+          event_id: 320119
+          event_type: DELIVERED
+          event_time: 2025-11-07T16:33:03
+          actor: system
+          metadata:
+        Event #3:
+          event_id: 320118
+          event_type: SHIPPED
+          event_time: 2025-11-03T16:28:39
+          actor: system
+          metadata:
+        Event #4:
+          event_id: 320117
+          event_type: ISSUED
+          event_time: 2025-10-30T10:19:12
+          actor: system
+          metadata:
+
+🤖 ASSISTANT: You’re all verified—thank you, Kelli.
+
+I can help with your PIN in **two ways**:
+
+1. **Self-serve (fastest):**  
+   You can change your debit card PIN **directly in the Bark app** in your card settings. This updates your PIN right away.
+
+2. **Manual via mail:**  
+   If you prefer, I can request a **temporary PIN letter** to be mailed to your address. When it arrives, you’ll use that code and can then set a new PIN.
+
+Before I proceed with the **manual** option, I’m required to confirm your card details.
+
+Please type the following exactly as printed on the debit card you want to change the PIN for:
+- **Last 4 digits of the card number**
+- **Expiration date** in **MM/YY** format
+- **3-digit CVV**
+
+Also, let me know which option you want:
+- “**I’ll do it in the app**”  
+- “**Send me a PIN letter by mail**”
+
+👤 USER: Sure—here are the card details:
+
+- Last 4 digits: 0449
+- Expiration: 08/30
+- CVV: 772
+
+I’ll do it in the app.
+
+🤖 ASSISTANT: Perfect—thanks for confirming the card details, Kelli. I see that debit card ending in **0449** is active, so you’re all set to change the PIN in the app.
+
+Here’s how to change your PIN in the Bark app:
+
+1. **Open the Bark app** and log in.  
+2. Go to the **Checking / Debit Card** section.  
+3. Tap on your **debit card ending in 0449**.  
+4. Look for **“Card Settings”** or **“Manage PIN”** (label may vary slightly by app version).  
+5. Select **“Change PIN”** and follow the on-screen steps to set a **new 4‑digit PIN**.  
+
+A few tips:
+- Choose a PIN that’s **not** your birth year, birth date, or something very easy to guess (like 0000 or 1234).
+- Don’t share your PIN with anyone, and avoid writing it down where others can see it.
+
+If you don’t see the **Change PIN** option in the app, tell me what screen you get to when you tap your card, and I’ll walk you through from there.
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Perfect—thanks for the clear steps! I’ll update my PIN in the app now. Appreciate your help.

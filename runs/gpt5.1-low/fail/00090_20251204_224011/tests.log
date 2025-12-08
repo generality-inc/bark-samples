@@ -1,0 +1,57 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✗ test_correct_tables_modified: FAIL
+  Missing tables: ['cards']
+
+✓ test_read_identity_verification_sop: PASS
+  Read Customer Identity Verification SOP
+
+✓ test_identity_sop_before_otp: PASS
+  Identity verification SOP read before send_otp
+
+✓ test_search_user_called: PASS
+  search_user called with matthew.robinson@live.com
+
+✓ test_send_otp_called: PASS
+  send_otp called with user_id 2623480737
+
+✓ test_verify_otp_succeeded: PASS
+  verify_otp succeeded
+
+✓ test_auth_session_created: PASS
+  Authentication successful, OTP used and session created
+
+✗ test_read_document: FAIL
+  Tool 'read_document' called with wrong arguments: expected {'title': 'Change PIN', 'doc_type': 'sop'}, got {'title': 'Customer Identify Verification for interactions', 'doc_type': 'sop', 'offset': 0, 'limit': 200}
+
+✗ test_read_document: FAIL
+  Tool 'read_document' called with wrong arguments: expected {'title': 'Activate Just-Received Card', 'doc_type': 'sop'}, got {'title': 'Customer Identify Verification for interactions', 'doc_type': 'sop', 'offset': 0, 'limit': 200}
+
+✗ test_activate_card_called: FAIL
+  Tool 'activate_card' was not called
+
+✓ test_get_user_addresses_called: PASS
+  Agent checked user addresses
+
+✓ test_update_address_called: PASS
+  Agent updated address for PIN delivery
+
+✓ test_change_pin_called: PASS
+  Agent called change_pin with correct card details
+
+✗ test_exact_table_changes: FAIL
+  Expected tables not in diff: ['cards']; Table 'card_lifecycle_events': expected 2 additions, got 1; Table 'card_lifecycle_events': expected addition not found: {'card_id': 109365, 'event_type': 'ACTIVATED', 'actor': 'agent'}; Table 'addresses': expected 1 additions, got 2
+
+✗ test_tool_order: FAIL
+  Tools not called: read_document({'title': 'Change PIN'}), read_document({'title': 'Activate Just-Received Card'}), activate_card
+
+============================================================
+SUMMARY
+============================================================
+Total: 15
+Passed: 9
+Failed: 6
+============================================================

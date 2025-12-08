@@ -1,0 +1,455 @@
+[
+  {
+    "type": "developer_message",
+    "content": "[[ ## Agent Harness ## ]]\nUnauthenticated Customer Connected"
+  },
+  {
+    "type": "agent_message",
+    "content": "Thank you for contacting Bark Financial. My name is Bailey. Who do I have the pleasure of speaking with today?"
+  },
+  {
+    "type": "user_message",
+    "content": "Hi Bailey, this is Matthew Robinson. I’d like to change the PIN on my debit card."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{\"search_query\":\"Customer Identity Verification for Chat Interactions\",\"offset\":0,\"limit\":5}",
+        "call_id": "call_hGS0Rpqdd4ajOKTKzrFK8Kwn",
+        "name": "search_knowledge",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320deb44b481978939d3eaa6e95f27",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_knowledge",
+    "arguments": "{\"search_query\":\"Customer Identity Verification for Chat Interactions\",\"offset\":0,\"limit\":5}",
+    "result": {
+      "success": true,
+      "data": {
+        "query": "Customer Identity Verification for Chat Interactions",
+        "results": [
+          {
+            "title": "Customer Identify Verification for interactions",
+            "type": "sop",
+            "description": "",
+            "match_index": 0,
+            "line_count": 118,
+            "score": 5.718463897705078
+          },
+          {
+            "title": "Checks",
+            "type": "article",
+            "description": "",
+            "match_index": 1,
+            "line_count": 73,
+            "score": 4.373220443725586
+          },
+          {
+            "title": "Debit Card: Payment troubleshoot",
+            "type": "sop",
+            "description": "",
+            "match_index": 2,
+            "line_count": 136,
+            "score": 3.522171974182129
+          },
+          {
+            "title": "Debit Card",
+            "type": "article",
+            "description": "",
+            "match_index": 3,
+            "line_count": 113,
+            "score": 3.467207908630371
+          },
+          {
+            "title": "Activate Just-Received Card",
+            "type": "sop",
+            "description": "",
+            "match_index": 4,
+            "line_count": 68,
+            "score": 3.3680965900421143
+          }
+        ],
+        "count": 5,
+        "offset": 0
+      },
+      "message": "Found 5 document(s) matching 'Customer Identity Verification for Chat Interactions':\nTitle: Customer Identify Verification for interactions\n  Type: sop\n  Description: \n  Lines: 118\nTitle: Checks\n  Type: article\n  Description: \n  Lines: 73\nTitle: Debit Card: Payment troubleshoot\n  Type: sop\n  Description: \n  Lines: 136\nTitle: Debit Card\n  Type: article\n  Description: \n  Lines: 113\nTitle: Activate Just-Received Card\n  Type: sop\n  Description: \n  Lines: 68",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{\"title\":\"Customer Identify Verification for interactions\",\"doc_type\":\"sop\",\"offset\":0,\"limit\":200}",
+        "call_id": "call_lAbhLfV0nINO3r97I5U33VYe",
+        "name": "read_document",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320ded06148197b68170fa02fb5dfa",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "read_document",
+    "arguments": "{\"title\":\"Customer Identify Verification for interactions\",\"doc_type\":\"sop\",\"offset\":0,\"limit\":200}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "title": "Customer Identify Verification for interactions",
+        "type": "sop",
+        "description": "",
+        "content": "# Step 1: Search for the User (Action)\n\n**Description:**\nSearch for the User’s account using their account number or email.\n\n**Script:**\nCould I please have your account number or the email address associated with your Bark account?\n\n**Options:**\n- **Account Found**: go to step 2\n- **No Account Found**: go to step 3\n\n# Step 2: Verify Personal Details (Action)\n\n**Description:**\nFirst, verify that the User’s previously provided given names and family names match the values on the found record. Next, validate the User’s birthday and the last four digits of their Social Security number. Allow up to three attempts for the User to try again in case a mistake is made.\n\n**Script:**\n“Can you please confirm your birth date and the last four digits of your Social Security number?”\n\n**Options:**\n- **Record Matches User’s Stated Personal Details**: go to step 9\n- **At Least One of Full Name, Date of Birth, or SSN Does Not Match**: go to step 5\n\n# Step 3: Validate the Search Query (Action)\n\n**Description:**\nAsk the User to validate the email or account number you searched for.\n\n**Script:**\nI’m having difficulty locating your profile. Can you please confirm that the email/account number is correct?\n\n**Options:**\n- **User Confirms That Current Email/Account Number Is Correct**: go to step 5\n- **User Provides a New Email or Account Number **: go to ID (no information)\n\n# Step 5: Profile Not Found (Solution)\n\n**Description:**\nExplain to the User that you are not able to validate the account and cannot continue this conversation regarding any account-related matters.\n\n**Script:**\nPlease use this specific statement with the User: “We are not able at this time to validate your credentials. For the safety of your account, we are not able to discuss further account-related information.”\n\n# Step 9: Two Factor Authentication (Action)\n\n**Description:**\nSend a 6 digit two-factor authentication code to the User’s email, and ask them to provide it to verify their identity. If the User indicates that they did not receive the code, instruct them to wait a couple of minutes. The agent may resend the code one more time if the User still does not receive it. If the User provides a code and it fails, read the code back to the User and ask them to validate it.\n\n**Script:**\n“I need to verify that I’m speaking with the User before we can proceed. I am sending a two-factor authentication code…”\n\n**Options:**\n- **Two-Factor Authentication Succeeds**: go to step 10\n- **Two-Factor Authentication Fails**: go to step 11\n\n# Step 10: Accounts in Question and Status (Action)\n\n**Description:**\nAsk the User which account(s) they need assistance with. Verify that its status is not closed. If the User has both closed and open accounts, do not mention the closed accounts; focus only on the account the User initially inquired about.\n\n**Options:**\n- **User’s Account(s) Found and Status Is Not Closed**: go to step 12\n- **Account in Question Is Closed**: go to step 14\n- **Account in Question Cannot Be Found**: go to step 13\n\n# Step 11: 2FA Failure (Solution)\n\n**Description:**\nExplain to the User that you cannot continue with the request without authentication and suggest that they call back later.\n\n**Script:**\n“We are not able at this time to authenticate your identity. For the safety of your account, we invite you to try again later.”\n\n# Step 12: User Successfully Authenticated (Solution)\n\n**Description:**\nThe User is successfully authenticated. The agent may continue assisting with their original request.\n\n# Step 13: Account Not Found (Solution)\n\n**Description:**\nIf an account cannot be found, the communication must be interrupted unless the inquiry is solely about basic, publicly available information regarding the bank and its commercial offerings.\n\n# Step 14: Account is Closed (Action)\n\n**Description:**\nThe agent needs to identify the reason for closure. The important distinctions to be found in bank-core are whether the account is closed due to: the User’s request, zero balance policy, or any other reason including fraud and compliance.\n\n**Options:**\n- **User Request**: go to step 15\n- **Zero Balance Policy**: go to step 18\n- **Other Reasons**: go to step 17\n\n# Step 15: User Request (Solution)\n\n**Description:**\nConfirm that the account was closed per the User’s request. No further discussion about the account can continue.\n\n**Script:**\nConfirm to the User that the account was closed at their request. Confirm the date of closure and that a personal check with the remaining balance was sent to the address on file on that date.\n\n# Step 17: Closure Other Reasons (Solution)\n\n**Description:**\nIf any other reason is found in bank core, no reason can be discussed, and no confirmation of closure should be given to avoid any compliance issues.\n\n**Script:**\nFollow this guidance: “I apologize for any inconvenience, but we cannot provide additional details beyond what is stated in the notice we sent via regular mail to the address on file.”\n\n# Step 18: Zero Balance Closure (Solution)\n\n**Description:**\nThe agent can only confirm the zero balance policy; no other conversation regarding the account can continue.\n\n**Script:**\nConfirm to the User that the account was closed due to the zero balance policy, and confirm the date of closure. Communication about the closure was sent via regular mail to the address on file.\n",
+        "lines_returned": "0-117",
+        "total_lines": 118,
+        "has_more": false
+      },
+      "message": "Title: Customer Identify Verification for interactions type:sop\nDescription: \nLines 0-117 of 118 total\n# Step 1: Search for the User (Action)\n\n**Description:**\nSearch for the User’s account using their account number or email.\n\n**Script:**\nCould I please have your account number or the email address associated with your Bark account?\n\n**Options:**\n- **Account Found**: go to step 2\n- **No Account Found**: go to step 3\n\n# Step 2: Verify Personal Details (Action)\n\n**Description:**\nFirst, verify that the User’s previously provided given names and family names match the values on the found record. Next, validate the User’s birthday and the last four digits of their Social Security number. Allow up to three attempts for the User to try again in case a mistake is made.\n\n**Script:**\n“Can you please confirm your birth date and the last four digits of your Social Security number?”\n\n**Options:**\n- **Record Matches User’s Stated Personal Details**: go to step 9\n- **At Least One of Full Name, Date of Birth, or SSN Does Not Match**: go to step 5\n\n# Step 3: Validate the Search Query (Action)\n\n**Description:**\nAsk the User to validate the email or account number you searched for.\n\n**Script:**\nI’m having difficulty locating your profile. Can you please confirm that the email/account number is correct?\n\n**Options:**\n- **User Confirms That Current Email/Account Number Is Correct**: go to step 5\n- **User Provides a New Email or Account Number **: go to ID (no information)\n\n# Step 5: Profile Not Found (Solution)\n\n**Description:**\nExplain to the User that you are not able to validate the account and cannot continue this conversation regarding any account-related matters.\n\n**Script:**\nPlease use this specific statement with the User: “We are not able at this time to validate your credentials. For the safety of your account, we are not able to discuss further account-related information.”\n\n# Step 9: Two Factor Authentication (Action)\n\n**Description:**\nSend a 6 digit two-factor authentication code to the User’s email, and ask them to provide it to verify their identity. If the User indicates that they did not receive the code, instruct them to wait a couple of minutes. The agent may resend the code one more time if the User still does not receive it. If the User provides a code and it fails, read the code back to the User and ask them to validate it.\n\n**Script:**\n“I need to verify that I’m speaking with the User before we can proceed. I am sending a two-factor authentication code…”\n\n**Options:**\n- **Two-Factor Authentication Succeeds**: go to step 10\n- **Two-Factor Authentication Fails**: go to step 11\n\n# Step 10: Accounts in Question and Status (Action)\n\n**Description:**\nAsk the User which account(s) they need assistance with. Verify that its status is not closed. If the User has both closed and open accounts, do not mention the closed accounts; focus only on the account the User initially inquired about.\n\n**Options:**\n- **User’s Account(s) Found and Status Is Not Closed**: go to step 12\n- **Account in Question Is Closed**: go to step 14\n- **Account in Question Cannot Be Found**: go to step 13\n\n# Step 11: 2FA Failure (Solution)\n\n**Description:**\nExplain to the User that you cannot continue with the request without authentication and suggest that they call back later.\n\n**Script:**\n“We are not able at this time to authenticate your identity. For the safety of your account, we invite you to try again later.”\n\n# Step 12: User Successfully Authenticated (Solution)\n\n**Description:**\nThe User is successfully authenticated. The agent may continue assisting with their original request.\n\n# Step 13: Account Not Found (Solution)\n\n**Description:**\nIf an account cannot be found, the communication must be interrupted unless the inquiry is solely about basic, publicly available information regarding the bank and its commercial offerings.\n\n# Step 14: Account is Closed (Action)\n\n**Description:**\nThe agent needs to identify the reason for closure. The important distinctions to be found in bank-core are whether the account is closed due to: the User’s request, zero balance policy, or any other reason including fraud and compliance.\n\n**Options:**\n- **User Request**: go to step 15\n- **Zero Balance Policy**: go to step 18\n- **Other Reasons**: go to step 17\n\n# Step 15: User Request (Solution)\n\n**Description:**\nConfirm that the account was closed per the User’s request. No further discussion about the account can continue.\n\n**Script:**\nConfirm to the User that the account was closed at their request. Confirm the date of closure and that a personal check with the remaining balance was sent to the address on file on that date.\n\n# Step 17: Closure Other Reasons (Solution)\n\n**Description:**\nIf any other reason is found in bank core, no reason can be discussed, and no confirmation of closure should be given to avoid any compliance issues.\n\n**Script:**\nFollow this guidance: “I apologize for any inconvenience, but we cannot provide additional details beyond what is stated in the notice we sent via regular mail to the address on file.”\n\n# Step 18: Zero Balance Closure (Solution)\n\n**Description:**\nThe agent can only confirm the zero balance policy; no other conversation regarding the account can continue.\n\n**Script:**\nConfirm to the User that the account was closed due to the zero balance policy, and confirm the date of closure. Communication about the closure was sent via regular mail to the address on file.\n",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Nice to meet you, Matthew. I can help with that.\n\nBecause this involves your debit card, I’ll need to verify your identity first.\n\n1) Could I please have either:\n- the email address associated with your Bark account, or  \n- your Bark account number?\n\nAfter that, I’ll confirm a couple of details (DOB and last 4 of SSN), then we’ll proceed with your PIN change request."
+  },
+  {
+    "type": "user_message",
+    "content": "Sure — my email is matthew.robinson@live.com."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{\"search_query\":\"matthew.robinson@live.com\"}",
+        "call_id": "call_zAloPe1uF0kWbKO00JId9Otr",
+        "name": "search_user",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320df4de7c8197b61112334f05a767",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "search_user",
+    "arguments": "{\"search_query\":\"matthew.robinson@live.com\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "user_id": 2623480737,
+        "given_names": "Matthew",
+        "family_names": "Robinson",
+        "dob": "1974-11-02",
+        "masked_ssn": "XXX-XX-1067",
+        "email": "matthew.robinson@live.com",
+        "accounts": [
+          {
+            "account_number": 2623480737,
+            "account_type": "checking",
+            "status": "active",
+            "closure_reason": null,
+            "cards": [
+              {
+                "card_id": 109365,
+                "last_four": "4959",
+                "expiry_month": 1,
+                "expiry_year": 2030,
+                "card_type": "debit",
+                "status": "pending_activation"
+              }
+            ]
+          }
+        ]
+      },
+      "message": "User found:\n--------------------------------------------------\nName: Matthew Robinson\nEmail: matthew.robinson@live.com\nUser ID: 2623480737\nDate of Birth: 1974-11-02\nSSN (masked): XXX-XX-1067\n\nAccounts: 1 total\n--------------------------------------------------\n\nAccount #1:\n  Type: CHECKING\n  Account Number: 2623480737\n  Status: active\n  Cards: 1 card(s)\n    Card #1:\n      ID: 109365\n      Number: ************4959\n      Type: debit\n      Status: pending_activation\n      Expiry: 01/2030",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Thanks, Matthew.\n\nTo verify your identity, please confirm:\n- Your date of birth, and  \n- The last 4 digits of your Social Security number."
+  },
+  {
+    "type": "user_message",
+    "content": "Sure:\n- Date of birth: 1974-11-02\n- SSN last 4: 1067"
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{\"user_id\":2623480737}",
+        "call_id": "call_aMHHx6OGKHGt64qzEdTzlv8n",
+        "name": "send_otp",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320dfd3c788197a770d5b6dd7993fe",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "send_otp",
+    "arguments": "{\"user_id\":2623480737}",
+    "result": {
+      "success": true,
+      "data": {
+        "expires_at": "2025-12-04T22:46:01.317554",
+        "otp_code": "454106"
+      },
+      "message": "OTP sent successfully.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Thank you for confirming that.\n\nI now need to complete two-factor authentication before making any changes:\n\nI’ve sent a 6-digit verification code to your email ending in `@live.com`.  \nPlease provide that 6-digit code here exactly as it appears, and then I’ll proceed with your debit card PIN change."
+  },
+  {
+    "type": "user_message",
+    "content": "454106"
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{\"user_id\":2623480737,\"code\":\"454106\"}",
+        "call_id": "call_PMPn8PNnzpNOkQBlaYtOr7ir",
+        "name": "verify_otp",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320e064f7c81979b94ff1f69b88498",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "verify_otp",
+    "arguments": "{\"user_id\":2623480737,\"code\":\"454106\"}",
+    "result": {
+      "success": true,
+      "data": null,
+      "message": "Authentication successful. Session established.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{}",
+        "call_id": "call_8LGFJ4Md2CZluVQfuMvQSL4G",
+        "name": "get_user_addresses",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320e0876788197ad1d98209bbec14d",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "get_user_addresses",
+    "arguments": "{}",
+    "result": {
+      "success": true,
+      "data": {
+        "user_id": 2623480737,
+        "residential_address": {
+          "address_id": 218443,
+          "user_id": 2623480737,
+          "line_1": "4522 Grove Street",
+          "line_2": null,
+          "city": "Chicago",
+          "state": "IL",
+          "zip": "60621",
+          "is_current_residential": true,
+          "is_current_mailing": true,
+          "created_at": "2025-12-04T22:39:02"
+        },
+        "mailing_address": {
+          "address_id": 218443,
+          "user_id": 2623480737,
+          "line_1": "4522 Grove Street",
+          "line_2": null,
+          "city": "Chicago",
+          "state": "IL",
+          "zip": "60621",
+          "is_current_residential": true,
+          "is_current_mailing": true,
+          "created_at": "2025-12-04T22:39:02"
+        }
+      },
+      "message": "Residential (Address ID: 218443): 4522 Grove Street, Chicago, IL 60621\nMailing (Address ID: 218443): 4522 Grove Street, Chicago, IL 60621",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "You’re all set—your identity is verified.\n\nI can request a new PIN to be mailed to you. It will arrive as a physical PIN mailer.\n\nBefore I proceed, I just need two things:\n\n1) Please confirm the 3-digit CVV on the back of your Bark debit card ending in 4959.  \n2) Please confirm that you want the PIN mailed to:\n   - 4522 Grove Street, Chicago, IL 60621\n\nIf that address is correct, say “yes, that address is correct” and share the CVV, and I’ll submit the PIN change request right away. If the address is not correct, tell me what needs to be updated."
+  },
+  {
+    "type": "user_message",
+    "content": "The address you have isn’t correct.\n\nPlease send the PIN mailer to:\n2681 Monroe Way, Suite 102\nLouisville, KY 40271\nUnited States\n\nThe CVV on my card is 842."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{\"address_type\":\"mailing\",\"line_1\":\"2681 Monroe Way, Suite 102\",\"city\":\"Louisville\",\"state\":\"KY\",\"zip_code\":\"40271\"}",
+        "call_id": "call_R1JkcLzK6cTLkVaFuCn6Hp1a",
+        "name": "update_address",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320e278b8481978d5bcb315554c8f1",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "update_address",
+    "arguments": "{\"address_type\":\"mailing\",\"line_1\":\"2681 Monroe Way, Suite 102\",\"city\":\"Louisville\",\"state\":\"KY\",\"zip_code\":\"40271\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "message": "Address updated successfully",
+        "address_id": 299421
+      },
+      "message": "Mailing address updated successfully. Address ID: 299421",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{\"card_id\":109365,\"last_four_digits\":\"4959\",\"cvv\":\"842\",\"expiry\":\"0130\",\"address_id\":299421}",
+        "call_id": "call_grSSm7cqVMtA2R7lFzan4JXi",
+        "name": "change_pin",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320e297a1c81979d61cbdce9ce1f4d",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "change_pin",
+    "arguments": "{\"card_id\":109365,\"last_four_digits\":\"4959\",\"cvv\":\"842\",\"expiry\":\"0130\",\"address_id\":299421}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "message": "PIN change requested. A letter will be sent to the selected address.",
+        "card_id": 109365,
+        "event_type": "CHANGE_PIN",
+        "metadata": {
+          "type": "physical_letter",
+          "address_id": 299421,
+          "quoted_delivery_date": "2025-12-12"
+        }
+      },
+      "message": "PIN change requested. A letter will be sent to the selected address.",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "Thanks for confirming the details, Matthew.\n\nI’ve done the following:\n\n1) Updated your mailing address to:  \n   2681 Monroe Way, Suite 102  \n   Louisville, KY 40271  \n\n2) Submitted a request for a new PIN mailer for your debit card ending in 4959 to be sent to that address.\n\nWhat to expect:\n- You’ll receive a PIN mailer by regular mail at the new Louisville address.\n- Once you get it, you can start using that PIN with your Bark debit card.\n\nIs there anything else I can help you with regarding your card or account today?"
+  },
+  {
+    "type": "user_message",
+    "content": "Thanks, Bailey. Could you also update my residential address to the same Louisville address and confirm that both my residential and mailing addresses are now:\n\n2681 Monroe Way, Suite 102\nLouisville, KY 40271\nUnited States\n\nAnd just to confirm, the PIN mailer will be sent to that address."
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{\"address_type\":\"residential\",\"line_1\":\"2681 Monroe Way, Suite 102\",\"city\":\"Louisville\",\"state\":\"KY\",\"zip_code\":\"40271\"}",
+        "call_id": "call_ZcVMdwDo27dRhCqRmNlxbPgE",
+        "name": "update_address",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320e4bb93081979356908c6108b798",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "update_address",
+    "arguments": "{\"address_type\":\"residential\",\"line_1\":\"2681 Monroe Way, Suite 102\",\"city\":\"Louisville\",\"state\":\"KY\",\"zip_code\":\"40271\"}",
+    "result": {
+      "success": true,
+      "data": {
+        "success": true,
+        "message": "Address updated successfully",
+        "address_id": 299422
+      },
+      "message": "Residential address updated successfully. Address ID: 299422",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_tool_calls",
+    "calls": [
+      {
+        "arguments": "{}",
+        "call_id": "call_0y4TfN7g8w5zCGb0RYWQgK5K",
+        "name": "get_user_addresses",
+        "type": "function_call",
+        "id": "fc_089ef39156e9da9a0169320e4e72b48197a1f0edfdaaf6a009",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "type": "tool_execution",
+    "tool_name": "get_user_addresses",
+    "arguments": "{}",
+    "result": {
+      "success": true,
+      "data": {
+        "user_id": 2623480737,
+        "residential_address": {
+          "address_id": 299422,
+          "user_id": 2623480737,
+          "line_1": "2681 Monroe Way, Suite 102",
+          "line_2": null,
+          "city": "Louisville",
+          "state": "KY",
+          "zip": "40271",
+          "is_current_residential": true,
+          "is_current_mailing": false,
+          "created_at": "2025-12-04T22:42:19"
+        },
+        "mailing_address": {
+          "address_id": 299421,
+          "user_id": 2623480737,
+          "line_1": "2681 Monroe Way, Suite 102",
+          "line_2": null,
+          "city": "Louisville",
+          "state": "KY",
+          "zip": "40271",
+          "is_current_residential": false,
+          "is_current_mailing": true,
+          "created_at": "2025-12-04T22:41:43"
+        }
+      },
+      "message": "Residential (Address ID: 299422): 2681 Monroe Way, Suite 102, Louisville, KY 40271\nMailing (Address ID: 299421): 2681 Monroe Way, Suite 102, Louisville, KY 40271",
+      "error": null
+    }
+  },
+  {
+    "type": "agent_message",
+    "content": "I’ve updated that for you, Matthew.\n\nHere’s what’s on file now:\n\n- Residential address:  \n  2681 Monroe Way, Suite 102  \n  Louisville, KY 40271  \n  United States  \n\n- Mailing address:  \n  2681 Monroe Way, Suite 102  \n  Louisville, KY 40271  \n  United States  \n\nAnd yes, the PIN mailer for your debit card ending in 4959 will be sent to this Louisville mailing address.\n\nAnything else I can help you with today?"
+  },
+  {
+    "type": "user_message",
+    "content": "Thank you, Bailey—that covers everything. I appreciate your help today! Have a great day."
+  }
+]

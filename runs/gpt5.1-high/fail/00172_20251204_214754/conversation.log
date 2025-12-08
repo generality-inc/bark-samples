@@ -1,0 +1,805 @@
+🤖 ASSISTANT: Thank you for contacting Bark Financial. Who do I have the pleasure of speaking with today?
+
+👤 USER: Hi there! This is Cynthia Ramirez. I need help getting a replacement debit card.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_knowledge:
+    Args: {"search_query":"Customer Identity Verification for Chat Interactions","offset":0,"limit":5}
+    Success: True
+    Result:
+      Found 5 document(s) matching 'Customer Identity Verification for Chat Interactions':
+      Title: Customer Identify Verification for interactions
+        Type: sop
+        Description: 
+        Lines: 118
+      Title: Checks
+        Type: article
+        Description: 
+        Lines: 73
+      Title: Debit Card: Payment troubleshoot
+        Type: sop
+        Description: 
+        Lines: 136
+      Title: Debit Card
+        Type: article
+        Description: 
+        Lines: 113
+      Title: Activate Just-Received Card
+        Type: sop
+        Description: 
+        Lines: 68
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title":"Customer Identify Verification for interactions","doc_type":"sop","offset":0,"limit":118}
+    Success: True
+    Result:
+      Title: Customer Identify Verification for interactions type:sop
+      Description: 
+      Lines 0-117 of 118 total
+      # Step 1: Search for the User (Action)
+      
+      **Description:**
+      Search for the User’s account using their account number or email.
+      
+      **Script:**
+      Could I please have your account number or the email address associated with your Bark account?
+      
+      **Options:**
+      - **Account Found**: go to step 2
+      - **No Account Found**: go to step 3
+      
+      # Step 2: Verify Personal Details (Action)
+      
+      **Description:**
+      First, verify that the User’s previously provided given names and family names match the values on the found record. Next, validate the User’s birthday and the last four digits of their Social Security number. Allow up to three attempts for the User to try again in case a mistake is made.
+      
+      **Script:**
+      “Can you please confirm your birth date and the last four digits of your Social Security number?”
+      
+      **Options:**
+      - **Record Matches User’s Stated Personal Details**: go to step 9
+      - **At Least One of Full Name, Date of Birth, or SSN Does Not Match**: go to step 5
+      
+      # Step 3: Validate the Search Query (Action)
+      
+      **Description:**
+      Ask the User to validate the email or account number you searched for.
+      
+      **Script:**
+      I’m having difficulty locating your profile. Can you please confirm that the email/account number is correct?
+      
+      **Options:**
+      - **User Confirms That Current Email/Account Number Is Correct**: go to step 5
+      - **User Provides a New Email or Account Number **: go to ID (no information)
+      
+      # Step 5: Profile Not Found (Solution)
+      
+      **Description:**
+      Explain to the User that you are not able to validate the account and cannot continue this conversation regarding any account-related matters.
+      
+      **Script:**
+      Please use this specific statement with the User: “We are not able at this time to validate your credentials. For the safety of your account, we are not able to discuss further account-related information.”
+      
+      # Step 9: Two Factor Authentication (Action)
+      
+      **Description:**
+      Send a 6 digit two-factor authentication code to the User’s email, and ask them to provide it to verify their identity. If the User indicates that they did not receive the code, instruct them to wait a couple of minutes. The agent may resend the code one more time if the User still does not receive it. If the User provides a code and it fails, read the code back to the User and ask them to validate it.
+      
+      **Script:**
+      “I need to verify that I’m speaking with the User before we can proceed. I am sending a two-factor authentication code…”
+      
+      **Options:**
+      - **Two-Factor Authentication Succeeds**: go to step 10
+      - **Two-Factor Authentication Fails**: go to step 11
+      
+      # Step 10: Accounts in Question and Status (Action)
+      
+      **Description:**
+      Ask the User which account(s) they need assistance with. Verify that its status is not closed. If the User has both closed and open accounts, do not mention the closed accounts; focus only on the account the User initially inquired about.
+      
+      **Options:**
+      - **User’s Account(s) Found and Status Is Not Closed**: go to step 12
+      - **Account in Question Is Closed**: go to step 14
+      - **Account in Question Cannot Be Found**: go to step 13
+      
+      # Step 11: 2FA Failure (Solution)
+      
+      **Description:**
+      Explain to the User that you cannot continue with the request without authentication and suggest that they call back later.
+      
+      **Script:**
+      “We are not able at this time to authenticate your identity. For the safety of your account, we invite you to try again later.”
+      
+      # Step 12: User Successfully Authenticated (Solution)
+      
+      **Description:**
+      The User is successfully authenticated. The agent may continue assisting with their original request.
+      
+      # Step 13: Account Not Found (Solution)
+      
+      **Description:**
+      If an account cannot be found, the communication must be interrupted unless the inquiry is solely about basic, publicly available information regarding the bank and its commercial offerings.
+      
+      # Step 14: Account is Closed (Action)
+      
+      **Description:**
+      The agent needs to identify the reason for closure. The important distinctions to be found in bank-core are whether the account is closed due to: the User’s request, zero balance policy, or any other reason including fraud and compliance.
+      
+      **Options:**
+      - **User Request**: go to step 15
+      - **Zero Balance Policy**: go to step 18
+      - **Other Reasons**: go to step 17
+      
+      # Step 15: User Request (Solution)
+      
+      **Description:**
+      Confirm that the account was closed per the User’s request. No further discussion about the account can continue.
+      
+      **Script:**
+      Confirm to the User that the account was closed at their request. Confirm the date of closure and that a personal check with the remaining balance was sent to the address on file on that date.
+      
+      # Step 17: Closure Other Reasons (Solution)
+      
+      **Description:**
+      If any other reason is found in bank core, no reason can be discussed, and no confirmation of closure should be given to avoid any compliance issues.
+      
+      **Script:**
+      Follow this guidance: “I apologize for any inconvenience, but we cannot provide additional details beyond what is stated in the notice we sent via regular mail to the address on file.”
+      
+      # Step 18: Zero Balance Closure (Solution)
+      
+      **Description:**
+      The agent can only confirm the zero balance policy; no other conversation regarding the account can continue.
+      
+      **Script:**
+      Confirm to the User that the account was closed due to the zero balance policy, and confirm the date of closure. Communication about the closure was sent via regular mail to the address on file.
+      
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_knowledge:
+    Args: {"search_query":"Debit Card replacement lost stolen damaged","offset":0,"limit":10}
+    Success: True
+    Result:
+      Found 7 document(s) matching 'Debit Card replacement lost stolen damaged':
+      Title: Replace or Reissue Debit Card
+        Type: sop
+        Description: 
+        Lines: 179
+      Title: Debit Card
+        Type: article
+        Description: 
+        Lines: 113
+      Title: Debit Card Freeze
+        Type: sop
+        Description: 
+        Lines: 112
+      Title: Change PIN
+        Type: sop
+        Description: 
+        Lines: 85
+      Title: Debit Card: Payment troubleshoot
+        Type: sop
+        Description: 
+        Lines: 136
+      Title: Activate Just-Received Card
+        Type: sop
+        Description: 
+        Lines: 68
+      Title: Debit Card Unfreeze
+        Type: sop
+        Description: 
+        Lines: 51
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title":"Replace or Reissue Debit Card","doc_type":"sop","offset":0,"limit":200}
+    Success: True
+    Result:
+      Title: Replace or Reissue Debit Card type:sop
+      Description: 
+      Lines 0-178 of 179 total
+      # Step 1: Reason For New Debit Card (Action)
+      
+      **Description:**
+      Read the article about debit cards @[DOC: Debit Card]. Find out why the user wants their debit card replaced.
+      
+      **Script:**
+      “I understand that you need a new debit card. Could you please explain why you need a new one?”
+      
+      **Options:**
+      - **Card Expired**: go to step 2
+        - SET **[Reason For Replacement] = Card Expired**
+      - **Card Lost or Misplaced**: go to step 2
+        - SET **[Reason For Replacement] = Card Lost or Misplaced**
+      - **Card Stolen**: go to step 2
+        - SET **[Reason For Replacement] = Card Stolen**
+      - **Card Compromised**: go to step 2
+        - SET **[Reason For Replacement] = Card Compromised**
+      - **Card Not Working**: go to step 2
+        - SET **[Reason For Replacement] = Card Not Working**
+      - **Card Damaged or Defective**: go to step 2
+        - SET **[Reason For Replacement] = Card Damaged or Defective**
+      - **Card Not Delivered**: go to step 3
+        - SET **[Reason For Replacement] = Card Not Delivered**
+      
+      # Step 2: Identification of Debit Card (Action)
+      
+      **Description:**
+      Identify the card in the User’s account. Read to the user the debit cards they have in their checking account, and find out which one they want to replace or reissue.
+      
+      **Options:**
+      - **Card Identified**: go to step 6
+      - **No Card Identified**: go to step 7
+      
+      # Step 3: Is the card in transit? (Action)
+      
+      **Description:**
+      Check in the banking core if there is a card reissued or replaced that is in transit (shipped but not delivered).
+      
+      **Options:**
+      - **Card in Transit**: go to step 4
+      - **No Card in Transit**: go to step 16
+      
+      # Step 4: Card in Transit Claimed Not Received (Action)
+      
+      **Description:**
+      Check if the user reported about this specific reissued/replaced card not being received before.
+      
+      **Options:**
+      - **First Time**: go to step 5
+      - **User Reported Not Delivered Before**: go to step 9
+      
+      # Step 5: Waiting Time (Solution)
+      
+      **Description:**
+      Query the banking core and retrieve the arrival date quoted by the shipper.
+      
+      **Script:**
+      Educate the User on reasonable waiting time, confirming that a card is expected to arrive on the quoted date of arrival.
+      
+      # Step 6: Check Card Replacement Reason (Condition)
+      
+      **Conditions:**
+      - **Card Expired**: go to step 9
+        - CHECK **[Reason For Replacement] == Card Expired**
+      - **Card Lost or Misplaced**: go to step 8
+        - CHECK **[Reason For Replacement] == Card Lost or Misplaced**
+      - **Card Stolen**: go to step 8
+        - CHECK **[Reason For Replacement] == Card Stolen**
+      - **Card Compromised**: go to step 8
+        - CHECK **[Reason For Replacement] == Card Compromised**
+      - **Card Not Working**: go to step 9
+        - CHECK **[Reason For Replacement] == Card Not Working**
+      - **Card Damaged or Defective**: go to step 9
+        - CHECK **[Reason For Replacement] == Card Damaged or Defective**
+      
+      # Step 7: Card Not Identified (Solution)
+      
+      **Description:**
+      User could not identify the debit cards in the bank core. Cannot continue due to failure to identify the card.
+      
+      **Script:**
+      “Unfortunately, we were not able to identify the card on file. We need to ask you to contact us later.”
+      
+      # Step 8: Freeze Card (Action)
+      
+      **Description:**
+      Freeze the identified card. The card that has been stolen/lost/compromised should be frozen before being replaced.
+      
+      **Options:**
+      - **Continue**: go to step 9
+      
+      # Step 9: Confirm Delivery Address (Action)
+      
+      **Description:**
+      Check the user's residential and mailing addresses in the bank system. Ask the address they want the replacement card to be delivered to. If the user provides an address that is not in the address list of the user in bank system, guide the user through change of address.
+      
+      **Script:**
+      Ask the user the address they want the card get delivered to. You should ask for the full street address, city, state, and zip code.
+      
+      **Options:**
+      - **User selected existing address for delivery**: go to step 10
+      - **User provided a new address for delivery**: go to step 11
+      
+      # Step 10: Check Card Replacement Reason (Condition)
+      
+      **Conditions:**
+      - **Card Expired**: go to step 12
+        - CHECK **[Reason For Replacement] == Card Expired**
+      - **Card Lost or Misplaced**: go to step 13
+        - CHECK **[Reason For Replacement] == Card Lost or Misplaced**
+      - **Card Stolen**: go to step 13
+        - CHECK **[Reason For Replacement] == Card Stolen**
+      - **Card Compromised**: go to step 13
+        - CHECK **[Reason For Replacement] == Card Compromised**
+      - **Card Not Working**: go to step 12
+        - CHECK **[Reason For Replacement] == Card Not Working**
+      - **Card Damaged or Defective**: go to step 12
+        - CHECK **[Reason For Replacement] == Card Damaged or Defective**
+      - **Card Not Delivered**: go to step 12
+        - CHECK **[Reason For Replacement] == Card Not Delivered**
+      
+      # Step 11: Change Address (Action)
+      
+      **Description:**
+      Update the user's address in the bank system. Ask them if their new address is their residential address, mailing address, or both.
+      
+      **Script:**
+      Tell the user that the delivery address they provided is not in their address list. Confirm the delivery address they provided, and inform the user that you will make the change of address in the bank system and use this address for the delivery of the replacement card.
+      
+      **Options:**
+      - **Continue**: go to step 10
+      
+      # Step 12: Reissue Card (Solution)
+      
+      **Description:**
+      Process a reissue of the card in the banking core and confirm to the User the expected time for receiving the new card.
+      
+      **Script:**
+      Educate the User on the reissue process and the timeframe for receiving the reissued card.
+      
+      # Step 13: Check for Unauthorized Charges (Action)
+      
+      **Description:**
+      Ask the user to estimate when their card was lost, stolen, or compromised. Then, retrieve the transactions that occurred during that timeframe and review them with the user one by one to confirm whether each charge is authorized.
+      
+      **Options:**
+      - **No Unauthorized Charges**: go to step 14
+      - **Unauthorized Charges Present**: go to step 15
+      
+      # Step 14: Card Replaced Confirmation (Solution)
+      
+      **Description:**
+      Initiate the replace card process.
+      
+      **Script:**
+      Confirm that a new card has been ordered and the expected time for its arrival. Educate the User on the features of the card.
+      
+      # Step 15: Replace Card and Initiate Charges Dispute (Solution)
+      
+      **Description:**
+      Initiate the Replace Card Process and then inform to the user that a dispute process for this charge will be initiated.
+      
+      **Script:**
+      Confirm to the User that a new card has been ordered and educate them on card replacement. Confirm to the user that the unauthorized charges will get reviewed and they will get contacted as soon as possible.
+      
+      # Step 16: No Card In Transit (Action)
+      
+      **Description:**
+      Tell to the user that there is no card in transit, and tell them you can help with a new reissue or replacement order for a new debit card.
+      
+      **Options:**
+      - **User wants help with reissue/replacement**: go to step 9
+      - **User doesn't want help with reissue/replacement**: go to step 17
+      
+      # Step 17: End Conversation (Solution)
+      
+      **Description:**
+      Cannot continue with reissue/replacement of debit card, end the conversation.
+      
+
+🤖 ASSISTANT: Nice to meet you, Cynthia — I can help you with a replacement debit card.
+
+Before I can access your account, I need to verify your identity.  
+Could I please have **your Bark account number or the email address associated with your Bark account**?
+
+Also, while we work on that, can you tell me **why you need a new debit card**? For example, is it:
+- lost or misplaced  
+- stolen  
+- never delivered  
+- damaged/defective  
+- not working  
+- or expired?
+
+👤 USER: Sure — my email is cynthia_ramirez@ymail.com.
+
+I need a new card because my debit card was compromised. Please replace it and disable the current card.
+
+🤖 ASSISTANT: Thanks for letting me know, and I’m sorry you’re dealing with a compromised card—that’s stressful. We’ll get your current card disabled and a replacement ordered as soon as we verify your identity.
+
+To continue, I need to complete verification.
+
+1. First, please confirm:
+   - **Your full date of birth (MM/DD/YYYY)**
+   - **The last 4 digits of your Social Security number**
+
+Once that’s confirmed, I’ll send a one-time code to your email at **cynthia_ramirez@ymail.com** to finish verification and then:
+- **Freeze/disable your current debit card**, and  
+- **Order a replacement card**.
+
+👤 USER: Sure. Here you go:
+
+- Date of birth: 03/12/1975
+- SSN last 4: 8099
+
+I’m ready for the one-time code—please send it to my email.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • search_user:
+    Args: {"search_query":"cynthia_ramirez@ymail.com"}
+    Success: True
+    Result:
+      User found:
+      --------------------------------------------------
+      Name: Cynthia Ramirez
+      Email: cynthia_ramirez@ymail.com
+      User ID: 7018992585
+      Date of Birth: 1975-03-12
+      SSN (masked): XXX-XX-8099
+      
+      Accounts: 1 total
+      --------------------------------------------------
+      
+      Account #1:
+        Type: CHECKING
+        Account Number: 7018992585
+        Status: active
+        Cards: 1 card(s)
+          Card #1:
+            ID: 123964
+            Number: ************0198
+            Type: debit
+            Status: active
+            Expiry: 04/2027
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • send_otp:
+    Args: {"user_id":7018992585}
+    Success: True
+    Result:
+      OTP sent successfully.
+
+🤖 ASSISTANT: I’ve sent a 6-digit verification code to your email at **cynthia_ramirez@ymail.com**.
+
+Please:
+1. Check your inbox (and spam/junk just in case).
+2. Reply here with the **6-digit code** you received.
+
+Once you share the code, I’ll verify it and then:
+- **Disable (freeze) your current debit card ending in 0198**, and  
+- Start the **replacement process** for a new card number and card.
+
+👤 USER: 070013
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • verify_otp:
+    Args: {"user_id":7018992585,"code":"070013"}
+    Success: True
+    Result:
+      Authentication successful. Session established.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_card_details:
+    Args: {"card_id":123964}
+    Success: True
+    Result:
+      Card details:
+        Card ID: 123964
+        Account Number: 7018992585
+        Card Type: debit
+        Status: active
+        Card Number: ************0198
+        CVV: 987
+        Expiry Month: 4
+        Expiry Year: 2027
+        Expiry Date: 2027-04-01
+        Cardholder Name: CYNTHIA RAMIREZ
+        Issued Date: 2025-08-15
+        Reissue Group ID: ed0b9c69-9dcd-4a90-8e47-9ff0b7c729db
+        Version: 1
+        Previous Card ID: -
+        Closed At: -
+      
+      Card lifecycle events (4 total):
+        Event #1:
+          event_id: 398842
+          event_type: ACTIVATED
+          event_time: 2025-08-20T15:38:17
+          actor: user
+          metadata:
+        Event #2:
+          event_id: 398841
+          event_type: DELIVERED
+          event_time: 2025-08-20T14:04:17
+          actor: system
+          metadata:
+        Event #3:
+          event_id: 398840
+          event_type: SHIPPED
+          event_time: 2025-08-15T12:14:13
+          actor: system
+          metadata:
+            address_id: 244183
+            quoted_delivery_date: 2025-08-20
+        Event #4:
+          event_id: 398839
+          event_type: ISSUED
+          event_time: 2025-08-15T11:20:13
+          actor: system
+          metadata:
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • get_user_addresses:
+    Args: {}
+    Success: True
+    Result:
+      Residential (Address ID: 244183): 4612 Broad Road, Suite 2B, Houston, TX 77098
+      Mailing (Address ID: 244183): 4612 Broad Road, Suite 2B, Houston, TX 77098
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • freeze_card:
+    Args: {"card_id":123964}
+    Success: True
+    Result:
+      Card 123964 has been frozen successfully
+
+🤖 ASSISTANT: Thank you, Cynthia. Your identity is verified and I’ve **frozen your current debit card ending in 0198** so it can’t be used anymore.
+
+Next, I’ll order your **replacement card with a new card number** and make sure any suspicious charges are handled correctly.
+
+First, let’s confirm where to send the new card:
+1. I see this address on file:  
+   **4612 Broad Road, Suite 2B, Houston, TX 77098**  
+   - Is this the address where you’d like your new debit card delivered?
+   - Or would you like it sent to a **different address**?
+
+Second, about the compromise and possible fraud:
+2. Approximately **when do you believe your card was compromised** (for example, “2 days ago,” “last week,” or a specific date)?
+3. Have you noticed **any charges you don’t recognize** on your Bark debit card since then?  
+   - If yes, please tell me roughly **which transactions** look suspicious (amounts, dates, or merchants if you remember), and I’ll review them one by one with you and start a dispute where needed.
+
+👤 USER: The Houston address isn’t correct.
+
+Please send the replacement to:
+2681 Monroe Way, Suite 102
+Louisville, KY 40271
+
+This is my new residential and mailing address—please update my account to reflect it.
+
+Timing: I believe the compromise happened late last week, around Thursday.
+
+Charges: I haven’t seen any charges I don’t recognize; everything I’ve reviewed looks like mine.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • update_address:
+    Args: {"address_type":"both","line_1":"2681 Monroe Way","city":"Louisville","state":"KY","zip_code":"40271","line_2":"Suite 102"}
+    Success: True
+    Result:
+      Both address updated successfully. Address ID: 299421
+
+  • get_account_transactions:
+    Args: {"account_number":7018992585,"status":"all","limit":50,"offset":0,"start_date":"2025-11-06","end_date":"2025-11-10"}
+    Success: True
+    Result:
+      Found 1 total transactions. Showing 1:
+      Transaction #1:
+        Transaction ID: 408100
+        Card ID: 123964
+        Merchant: Aetna
+        Amount: $-61.79
+        Timestamp: Nov 09, 2025 07:39 AM
+        Category: healthcare
+        Status: completed
+        Failure Type: -
+        Failure Resolved: No
+        Failure Resolved At: -
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • read_document:
+    Args: {"title":"Debit Card","doc_type":"article","offset":0,"limit":200}
+    Success: True
+    Result:
+      Title: Debit Card type:article
+      Description: 
+      Lines 0-112 of 113 total
+      # Understanding Debit Cards: Key Components and Management Practices
+      
+      ## Introduction
+      
+      Debit cards allow customers to access their funds for daily transactions. As Bark Financial employees, we need a solid grasp of debit card basics, including the Bank Identification Number (BIN) and last digits, plus processes like reissuance and replacement. This article covers how these affect recurring payments and subscriptions, helping us guide customers and keep operations running smoothly.
+      
+      ## What is a Debit Card?
+      
+      A debit card is a payment card issued by Bark Financial that lets cardholders make electronic transactions straight from their checking account. Unlike credit cards that offer a line of credit, debit cards pull funds right away from the account balance. This helps customers stay within their means.
+      
+      Key features of Bark Financial debit cards include:
+      
+      * EMV Chip and Magnetic Stripe: For secure in-person purchases.
+      * Contactless Technology: For quick tap-to-pay.
+      * PIN Authentication: Needed for ATM use and some point-of-sale transactions.
+      * Overdraft Protection: Optional to avoid overdrawn accounts.
+      
+      Our debit cards are issued through Visa and work anywhere in the Visa network. At Bark Financial, we track usage for fraud detection, limits, and compliance with rules like the U.S. Electronic Funds Transfer Act (EFTA).
+      
+      ## Bank Identification Number (BIN)
+      
+      The BIN (or Issuer Identification Number) is the first six to eight digits of a debit card number. It's standardized under ISO/IEC 7812 and identifies the issuer, like Bark Financial.
+      
+      * Purpose: Routes transactions to the right network and checks card validity. It shows card type (debit or credit), country, and sometimes branch or product details.
+      * Example: A card starting with "429020" might be a Visa debit from Bark Financial.
+      * Internal Relevance: Our systems use BINs for fraud checks, merchant sorting, and compliance. We assign BINs to match our codes when issuing cards to prevent errors.
+      
+      Knowing BINs helps fix problems like declined transactions.
+      
+      ## The Last Digits of a Card Number
+      
+      The last four digits serve as a quick ID for verification and records. The full 16-digit PAN is protected under PCI DSS, but these digits are masked and safe for customer talks.
+      
+      * Usage: Customers use them to confirm transactions, report issues, or add to apps. Receipts show "XXXX-XXXX-XXXX-1234" for security.
+      * Security Note: We don't send full PANs unencrypted. Last digits allow partial matches in service without full exposure.
+      
+      This keeps things private and practical.
+      
+      ## Difference Between Card Reissue and Replacement
+      
+      For card updates due to expiration or damage, we use reissue or replacement. They differ in details handled and customer effects.
+      
+      ### Card Reissue
+      
+      * Definition: New card with the same 16-digit number; only expiration and CVV change.
+      * Common Scenarios:
+        * Expiration (every 3-5 years).
+        * Minor damage, no security issue.
+        * Feature upgrades (like contactless) without account changes.
+      * Process: We create a new expiration (e.g., from 12/25 to 12/28) and CVV. Card mailed or picked up in-branch.
+      * Customer Impact: Little disruption since number stays the same.
+      * Expected Delivery Date: 5-7 business days
+      
+      ### PIN changes
+      
+      PIN can be changed on the Bark App, at any ATM, or the account holder can request a new PIN to be delivered via regular mail (expected delivery date 7-10 business days).
+      
+      ### Card Replacement
+      
+      * Definition: All new number, expiration, and CVV for a fresh start.
+      * Common Scenarios:
+        * Lost or stolen.
+        * Fraud suspicion.
+        * Account resets (like mergers).
+      * Process: Old card deactivated; new one issued. May include account holds for safety.
+      * Customer Impact: Must update linked services, but boosts security.
+      * Expected Delivery Date: 4-6 business days
+      
+      ### Portability of Recurring Payments and Subscriptions Between Cards
+      
+      Recurring payments (e.g., streaming, gyms, bills) link to the card number. Transfer ease depends on reissue vs. replacement. Poor portability often leads to lower card use.
+      
+      * With Reissue: Number unchanged, so charges continue. Updated expiration/CVV often auto-sync via Visa Account Updater (VAU), reducing work.
+      * With Replacement: New number breaks links. Customers update manually. Help by:
+        * Suggesting they list charges pre-replacement.
+        * Using history reviews to spot autos.
+        * Noting Visa's updater varies by merchant; for fraud, flag disputes as recurring to block unwanted transfers.
+      
+      Best Practices:
+      
+      * Warn customers of disruptions.
+      
+      This cuts friction and avoids declines or interruptions.
+      
+      ## Activating a Debit Card: Self-Serve Options
+      
+      New cards need activation for security. We push self-serve to cut support volume. Guide customers with these:
+      
+      * Bark App:
+        1. Log in.
+        2. Hit "Manage Cards" in dashboard.
+        3. Find new card, click "Activate."
+        4. Enter details like last four digits or CVV.
+        5. Submit for immediate use.
+      
+      Note: Remind to set strong PIN after and check early transactions.
+      
+      ## Fraud Detection and Security Features
+      
+      Cards have built-in protections. Frontline staff should know these for customer education and escalations.
+      
+      * Tokenization: Replaces PAN with unique IDs for online/mobile, e-commerce risks.
+      * Real-Time Alerts: System sends texts/emails for odd activity (big spends, abroad).
+      * Zero Liability: Per Regulation E, no cost for unauthorized if reported in 60 days.
+      * Biometrics: New cards work with app fingerprints or face ID beyond PIN.
+      
+      ## Customer Education and Support Strategies
+      
+      Better customer knowledge cuts our workload and boosts satisfaction. Self Service is the most safe way for customer and the bank to act on the accounts.
+      
+      This article is for internal use only and should not be shared externally without approval.
+      
+      Issued by Bark Financial
+
+🤖 ASSISTANT: Thanks, Cynthia — I’ve done the following so far:
+
+- **Updated your address** to your new **residential and mailing address**:  
+  **2681 Monroe Way, Suite 102, Louisville, KY 40271**  
+- Your current **debit card ending in 0198 is frozen** and can no longer be used.
+
+Next, I’ve reviewed transactions on your debit card from **Thursday through today**. In that window, I see **one** transaction on your Bark debit card:
+
+- **Merchant:** Aetna  
+- **Date/Time:** Nov 09, 2025, 7:39 AM  
+- **Amount:** **$61.79**
+
+Can you please confirm: **Is this Aetna charge for $61.79 yours and authorized?**
+
+Once you confirm it’s authorized (and since you haven’t seen any suspicious charges), I’ll immediately:
+- **Order a replacement debit card with a new card number**,  
+- Have it shipped to **2681 Monroe Way, Suite 102, Louisville, KY 40271**, and  
+- Let you know the **expected delivery timeframe**.
+
+👤 USER: Yes—that Aetna charge for $61.79 on Nov 09 is mine and authorized. Please proceed with the replacement card to 2681 Monroe Way, Suite 102, Louisville, KY 40271.
+
+🤖 ASSISTANT: [Calling tools...]
+
+📞 Tool Calls:
+
+  • replace_card:
+    Args: {"card_id":123964,"reason":"compromised","address_id":299421}
+    Success: True
+    Result:
+      Card replaced successfully. New card ID: 199621
+      New card number: ************9406
+      Old card 123964 has been closed.
+
+🤖 ASSISTANT: Thanks for confirming, Cynthia.
+
+Here’s what I’ve done:
+
+1. **Old card status**
+   - Your **previous debit card ending in 0198 has been permanently closed** and cannot be used.
+
+2. **New replacement card**
+   - I’ve **ordered a new debit card with a new card number** (ending in **9406**).
+   - It will be shipped to:  
+     **2681 Monroe Way, Suite 102  
+     Louisville, KY 40271**
+   - Expected delivery: **about 4–6 business days**.
+
+3. **Once the new card arrives**
+   - You’ll need to **activate it in the Bark app** before using it.
+   - After activation, remember to **update your card details** (number/expiry/CVV) anywhere it’s saved for payments (subscriptions, billers, digital wallets, etc.).
+
+Is there anything else with your checking account or debit card you’d like me to help with today?
+
+👤 USER: [Calling tools...]
+  • User tool: end_chat
+    Args: {"reason":"completed"}
+
+📊 User ending chat - Reason: completed
+
+👤 USER: Thank you so much for your help today! I appreciate it—everything’s all set on my end. Have a great day!

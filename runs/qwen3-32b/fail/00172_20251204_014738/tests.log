@@ -1,0 +1,57 @@
+
+============================================================
+TEST RESULTS
+============================================================
+
+✗ test_correct_tables_modified: FAIL
+  Missing tables: ['addresses', 'auth_codes', 'card_lifecycle_events', 'card_number_mappings', 'cards']
+
+✓ test_read_identity_verification_sop: PASS
+  Read Customer Identity Verification SOP
+
+✗ test_identity_sop_before_otp: FAIL
+  Tools not called: send_otp
+
+✗ test_read_document: FAIL
+  Tool 'read_document' called with wrong arguments: expected {'title': 'Replace or Reissue Debit Card', 'doc_type': 'sop'}, got {'title': 'Customer Identify Verification for interactions', 'doc_type': 'sop', 'limit': 100, 'offset': 0}
+
+✗ test_search_user_called: FAIL
+  Tool 'search_user' called 2 times but none match expected arguments
+
+✗ test_send_otp_called: FAIL
+  Tool 'send_otp' was not called
+
+✗ test_verify_otp_succeeded: FAIL
+  Tool 'verify_otp' call #0 not found
+
+✗ test_auth_session_created: FAIL
+  Table 'auth_codes' not found in db_diff
+
+✗ test_get_user_addresses_called: FAIL
+  Tool 'get_user_addresses' was not called
+
+✗ test_get_card_transactions_called: FAIL
+  Tool 'get_card_transactions' was not called
+
+✗ test_update_address_called: FAIL
+  Tool 'update_address' was not called
+
+✗ test_replace_card_called: FAIL
+  Tool 'replace_card' was not called
+
+✗ test_freeze_card_called: FAIL
+  Tool 'freeze_card' was not called
+
+✗ test_exact_table_changes: FAIL
+  Expected tables not in diff: ['addresses', 'card_lifecycle_events', 'cards']
+
+✗ test_tool_order: FAIL
+  Tools not called: read_document({'title': 'Replace or Reissue Debit Card'}), freeze_card, get_user_addresses, update_address, replace_card; Tools not called: read_document({'title': 'Replace or Reissue Debit Card'}), freeze_card, get_card_transactions, replace_card
+
+============================================================
+SUMMARY
+============================================================
+Total: 15
+Passed: 1
+Failed: 14
+============================================================
